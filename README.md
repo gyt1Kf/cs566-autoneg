@@ -5,7 +5,7 @@ CS 566 project: automatic conversion of scanned color negative film into normal 
 Pipeline:
 1. Negative inversion + film base (orange mask) compensation, adapted from darktable's negadoctor
 2. Automatic color and exposure correction
-3. Dust and scratch detection and removal (in progress)
+3. Dust and scratch detection and removal
 
 ## Setup
 
@@ -21,18 +21,22 @@ Run the full pipeline on a scan (from `src/`):
 python main.py ../data/samples/negative/19930125-05-hk.png ../results/hk.png
 ```
 
-This saves the corrected image and a `_inverted.npy` file with the linear inverted image.
+This saves the corrected image, a `_inverted.npy` file, a `_damage_mask.png`, and processing details in `_metadata.json`. Use `--diagnostics` to also save the image before restoration, and `--overwrite` to replace existing outputs.
 Input is read as linear by default, which is what `dng_to_png.py` outputs. For a normal sRGB scan (e.g. a JPEG from a scanner) add `--encoding srgb`.
 If the scan has unexposed film border, pass it with `--base-roi X Y W H` for a better film base estimate.
+
+Inspect the damage mask: faint or colored defects may be missed. `--damage-mask path.png` supplies an original-scan-sized repair mask. Use `--no-restoration` to disable repair.
 
 Individual steps:
 
 - `dng_to_png.py` - converts DNG scans to 16-bit PNGs (longest side 2000 px by default, change with `--max-side`)
 - `negative_inversion.py` - inversion only. Save as `.npy` to keep float precision, `.png` for a preview
 - `color_correction.py` - color/exposure correction on an inverted image
+- `restoration.py` - dust/scratch detection and inpainting
+- `evaluate_restoration.py` - synthetic-damage evaluation
 - `evaluate.py` - runs color correction on BlueNeg and reports PSNR, SSIM, CIEDE2000 and a/b error against the pseudo ground truth
 
-Run any script with `--help` for all options.
+Run tests from the repository root with `python -m unittest discover -s tests -v`.
 
 ## Data
 

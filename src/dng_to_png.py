@@ -50,7 +50,7 @@ def convert_dng(source: Path, destination: Path, max_side: int):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument(
         "--input",
         type=Path,
@@ -62,11 +62,7 @@ def main():
         default=PROJECT_ROOT / "data" / "samples" / "negative",
     )
     parser.add_argument("--max-side", type=int, default=2000)
-    parser.add_argument(
-        "--overwrite",
-        action="store_true",
-        help="Replace existing PNG files.",
-    )
+    parser.add_argument('--overwrite', action='store_true')
     args = parser.parse_args()
 
     if args.max_side < 1:

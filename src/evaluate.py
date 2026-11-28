@@ -63,7 +63,7 @@ def format_scores(values):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("--input", type=Path, default=BLUENEG / "negative-preview-8bit" / "blue-corrupted")
     parser.add_argument("--reference", type=Path, default=BLUENEG / "pseudogt-8bit" / "blue-corrupted")
     parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "results")

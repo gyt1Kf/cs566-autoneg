@@ -49,9 +49,9 @@ def save_rgb(path, rgb):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", type=Path, help="Inverted .npy (linear) or .png (sRGB)")
-    parser.add_argument("output", type=Path, help="Corrected sRGB .png")
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument('input', type=Path)
+    parser.add_argument('output', type=Path)
     parser.add_argument("--saturation", type=float, default=1.2)
     args = parser.parse_args()
 
