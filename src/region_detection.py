@@ -33,6 +33,9 @@ class RegionGraph:
                       for i in distances.argsort(kind="stable")]
 
     def labels(self, threshold=DEFAULT_THRESHOLD, min_area=DEFAULT_MIN_AREA, max_area=DEFAULT_MAX_AREA):
+        if threshold < 0 or min_area < 1 or max_area < min_area:
+            raise ValueError("Invalid threshold or area limits.")
+        
         parent = list(range(len(self.sizes)))
         size = self.sizes.tolist()
         totals = self.color_sums.copy()
@@ -52,12 +55,16 @@ class RegionGraph:
             size[a] += size[b]
             totals[a] += totals[b]
 
-        for distance, a, b in self.edges:
-            if distance > threshold:
-                break
+        for _, a, b in self.edges:
             a, b = root(a), root(b)
+            if a == b or min(size[a], size[b]) >= min_area:
+                continue
+            # Avoid merging regions with very different colors.
+            color_a = totals[a] / size[a]
+            color_b = totals[b] / size[b]
+
             # Compare the growing regions as well to avoid chaining across gradients.
-            if a != b and np.linalg.norm(totals[a]/size[a] - totals[b]/size[b]) <= threshold:
+            if np.linalg.norm(color_a - color_b) <= threshold * 1.5:
                 join(a, b)
         for _, a, b in self.edges:
             a, b = root(a), root(b)
