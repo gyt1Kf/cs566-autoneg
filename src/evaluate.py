@@ -12,13 +12,15 @@ from skimage.metrics import peak_signal_noise_ratio, structural_similarity
 from color_correction import correct_color_exposure, save_rgb
 from negative_inversion import load_image
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 BLUENEG = PROJECT_ROOT / "data" / "blueneg"
 
 
 def read_rgb(path):
-    return cv2.cvtColor(cv2.imread(str(path), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
+    image = cv2.imread(str(path), cv2.IMREAD_COLOR)
+    if image is None:
+        raise ValueError(f"Cannot read {path}")
+    return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
 
 def find_homography(image, reference, min_inliers=15):
@@ -35,7 +37,7 @@ def find_homography(image, reference, min_inliers=15):
     source = np.float32([keys_image[m.queryIdx].pt for m in matches])
     target = np.float32([keys_reference[m.trainIdx].pt for m in matches])
     homography, inliers = cv2.findHomography(source, target, cv2.RANSAC, 3.0)
-    if homography is None or inliers.sum() < min_inliers:
+    if homography is None or not np.isfinite(homography).all() or inliers.sum() < min_inliers:
         return None
     return homography
 
@@ -43,17 +45,29 @@ def find_homography(image, reference, min_inliers=15):
 def align(image, reference, homography):
     size = (reference.shape[1], reference.shape[0])
     if homography is None:
-        return cv2.resize(image, size, interpolation=cv2.INTER_AREA)
-    return cv2.warpPerspective(image, homography, size, flags=cv2.INTER_AREA)
+        raise ValueError("Cannot align image without a reliable homography.")
+    return cv2.warpPerspective(image, homography, size, flags=cv2.INTER_LINEAR)
 
 
-def scores(image, reference):
-    psnr = peak_signal_noise_ratio(reference, image)
-    ssim = structural_similarity(reference, image, channel_axis=2)
+def alignment_mask(image, reference, homography):
+    support = align(np.ones(image.shape[:2], np.float32), reference, homography)
+    return cv2.erode((support > 0.999).astype(np.uint8), np.ones((7, 7), np.uint8),
+                     borderType=cv2.BORDER_CONSTANT, borderValue=0).astype(bool)
+
+
+def scores(image, reference, valid=None):
+    if valid is None:
+        valid = np.ones(image.shape[:2], bool)
+        valid[:3] = valid[-3:] = False
+        valid[:, :3] = valid[:, -3:] = False
+    if valid.shape != image.shape[:2] or not np.any(valid):
+        raise ValueError("Scoring requires a nonempty valid overlap mask.")
+    psnr = peak_signal_noise_ratio(reference[valid], image[valid], data_range=255)
+    _, ssim_map = structural_similarity(reference, image, channel_axis=2, data_range=255, full=True)
+    ssim = ssim_map[valid].mean()
     lab_image, lab_reference = rgb2lab(image), rgb2lab(reference)
-    delta_e = deltaE_ciede2000(lab_reference, lab_image).mean()
-    # Chroma-only error ignores lightness, isolating color cast from tone curve.
-    chroma = np.linalg.norm(lab_image[..., 1:] - lab_reference[..., 1:], axis=2).mean()
+    delta_e = deltaE_ciede2000(lab_reference, lab_image)[valid].mean()
+    chroma = np.linalg.norm(lab_image[..., 1:] - lab_reference[..., 1:], axis=2)[valid].mean()
     return psnr, ssim, delta_e, chroma
 
 
@@ -83,11 +97,18 @@ def main():
         after = correct_color_exposure(load_image(input_path, "srgb"))
 
         homography = find_homography(before, reference)
+        if homography is None:
+            print(f"Skipped {name}: alignment failed")
+            continue
+        valid = alignment_mask(before, reference, homography)
+        if valid.mean() < 0.5:
+            print(f"Skipped {name}: insufficient aligned overlap")
+            continue
         before = align(before, reference, homography)
         after = align(after, reference, homography)
 
-        score_before = scores(before, reference)
-        score_after = scores(after, reference)
+        score_before = scores(before, reference, valid)
+        score_after = scores(after, reference, valid)
         rolls[name.split("-")[0]].append(score_before + score_after)
         print(f"{name}: before {format_scores(score_before)} | after {format_scores(score_after)}")
 

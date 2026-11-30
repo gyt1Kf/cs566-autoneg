@@ -52,7 +52,7 @@ def detect_damage(image, *, sensitivity=1.0, max_coverage=0.02):
             else image.max(axis=2) <= 20 * sensitivity
         )
         candidates = (
-            extreme & (contrast > threshold) & (signed.min(axis=2) > threshold * 0.65)
+            (contrast > threshold) & (signed.min(axis=2) > threshold * 0.65)
         ).astype(np.uint8)
         n, labels, stats, _ = cv2.connectedComponentsWithStats(candidates, 8)
         for label in range(1, n):
@@ -66,6 +66,8 @@ def detect_damage(image, *, sensitivity=1.0, max_coverage=0.02):
                 and max(cw, ch) / min(cw, ch) <= 3
             )
             region = labels[y : y + ch, x : x + cw] == label
+            extreme_fraction = extreme[y:y + ch, x:x + cw][region].mean()
+            compact = compact and extreme_fraction >= 0.8
             scratch = False
             if area >= 12 and max(cw, ch) >= 6 * radius:
                 yy, xx = np.nonzero(region)
@@ -79,6 +81,11 @@ def detect_damage(image, *, sensitivity=1.0, max_coverage=0.02):
                 )
                 curved = thin and area / (cw * ch) < 0.20 and area / max(cw, ch) <= 2 * radius + 1
                 scratch = (straight or curved) and area <= max(h, w) * (2 * radius + 1)
+                if extreme_fraction < 0.8:
+                    differences = signed[y:y + ch, x:x + cw][region].astype(float)
+                    neutral = differences.min(axis=1) >= 0.7 * differences.max(axis=1)
+                    scratch = (scratch and straight and neutral.mean() >= 0.9
+                               and ch >= max(4 * cw, 0.15 * h))
             if compact or scratch:
                 accepted[y : y + ch, x : x + cw][region] = 255
                 component_count += 1

@@ -97,7 +97,8 @@ class IntegrationTests(unittest.TestCase):
             cv2.imwrite(str(path), np.uint16(scan[..., ::-1] * 65535))
             output = folder / "out.png"
             with contextlib.redirect_stdout(io.StringIO()):
-                metadata = run_pipeline(path, output, base_roi=(2, 2, 10, 10), diagnostics=True)
+                metadata = run_pipeline(path, output, base_roi=(2, 2, 10, 10), diagnostics=True,
+                                        preparation=False)
             self.assertNotIn("scan", metadata)
             np.testing.assert_allclose(
                 metadata["inversion"]["dmin"], [0.9, 0.5, 0.3], atol=1 / 65535

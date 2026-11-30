@@ -9,10 +9,17 @@ import numpy as np
 from PIL import Image, ImageTk
 
 from color_correction import correct_color_exposure, save_rgb
-from negative_inversion import estimate_parameters, invert_negative, linear_to_srgb, load_image
+from negative_inversion import (
+    estimate_parameters,
+    invert_negative,
+    linear_to_srgb,
+    load_image,
+)
 from refinement import suggest_regions
-from .neutral_reference import RefineDialog
 from restoration import restore_image
+from scan_preparation import prepare_scan
+
+from .neutral_reference import RefineDialog
 
 
 class Editor:
@@ -30,6 +37,7 @@ class Editor:
                   foreground=[("disabled", "#888888")])
         self.pool = ThreadPoolExecutor(max_workers=1)
         self.input = self.pixels = self.preview = self.bounds = None
+        self.original_scan = self.film_base = None
         self.selecting = self.start = None
         self.busy = False
         self.stage = "Open scan"
@@ -40,6 +48,10 @@ class Editor:
         self.name.pack(side="left", padx=18)
         self.open_button = ttk.Button(self.bar, text="Open scan…", command=self.open)
         self.open_button.pack(side="right")
+        self.encoding = tk.StringVar(value="Auto")
+        ttk.Combobox(self.bar, textvariable=self.encoding, values=("Auto", "Linear", "sRGB"),
+                     state="readonly", width=7).pack(side="right", padx=10)
+        self.label(self.bar, "Encoding", 12).pack(side="right")
         self.canvas = tk.Canvas(root, bg="#101010", highlightthickness=0)
         self.canvas.pack(fill="both", expand=True)
         self.canvas.bind("<Configure>", self.draw)
@@ -69,6 +81,10 @@ class Editor:
             child.destroy()
         self.title.config(text=self.stage)
         choices = {
+            "Prepare scan": [("Auto trim", self.trim), ("Crop", self.select_crop),
+                             ("Rotate ↻", self.rotate), ("Reset", self.reset_scan),
+                             ("Continue", self.prepared)],
+            "Select crop": [("Cancel", self.cancel_selection)],
             "Inversion": [("Auto", self.invert), ("Select area", self.select)],
             "Select bare film base": [("Cancel", self.cancel_selection)],
             "Color correction": [("Correct color", self.correct)],
@@ -109,11 +125,38 @@ class Editor:
 
         def loaded(result):
             self.input = path
+            self.original_scan = result[0]
+            self.film_base = tuple(np.percentile(result[0], 99.9, axis=(0, 1)))
             self.name.config(text=path.name)
-            self.show(result, "Inversion")
+            self.show(result, "Prepare scan")
 
-        encoding = "srgb" if path.suffix.lower() in {".jpg", ".jpeg"} else "linear"
+        encoding = self.encoding.get().lower()
+        if encoding == "auto":
+            encoding = "srgb" if path.suffix.lower() in {".jpg", ".jpeg"} else "linear"
         self.work("Opening scan…", lambda: self.process(load_image(path, encoding)), loaded)
+
+    def trim(self):
+        self.work("Trimming borders…", lambda: self.process(prepare_scan(self.pixels).image),
+                  lambda result: self.show(result, "Prepare scan"))
+
+    def rotate(self):
+        self.work("Rotating…", lambda: self.process(
+            prepare_scan(self.pixels, automatic=False, rotation=90).image),
+            lambda result: self.show(result, "Prepare scan"))
+
+    def reset_scan(self):
+        self.show(self.process(self.original_scan), "Prepare scan")
+        self.controls()
+
+    def prepared(self):
+        self.stage = "Inversion"
+        self.controls()
+
+    def select_crop(self):
+        self.selecting = "crop"
+        self.stage = "Select crop"
+        self.canvas.config(cursor="crosshair")
+        self.controls()
 
     @staticmethod
     def process(pixels):
@@ -148,14 +191,15 @@ class Editor:
         self.canvas.create_image(x, y, anchor="nw", image=self.photo)
 
     def select(self):
-        self.selecting = True
+        self.selecting = "base"
         self.stage = "Select bare film base"
         self.canvas.config(cursor="crosshair")
         self.controls()
 
     def cancel_selection(self):
         if self.selecting and not self.busy:
-            self.show((self.pixels, self.preview), "Inversion")
+            stage = "Prepare scan" if self.selecting == "crop" else "Inversion"
+            self.show((self.pixels, self.preview), stage)
             self.controls()
 
     def press(self, event):
@@ -186,11 +230,17 @@ class Editor:
         ih, iw = self.pixels.shape[:2]
         left, top = (min(a,c)-x)*iw//w, (min(b,d)-y)*ih//h
         right, bottom = math.ceil((max(a,c)-x)*iw/w), math.ceil((max(b,d)-y)*ih/h)
-        self.invert((left, top, right-left, bottom-top))
+        roi = (left, top, right-left, bottom-top)
+        if self.selecting == "crop":
+            self.work("Cropping…", lambda: self.process(prepare_scan(self.pixels, crop=roi).image),
+                      lambda result: self.show(result, "Prepare scan"))
+        else:
+            self.invert(roi)
 
     def invert(self, roi=None):
         def run():
-            params = estimate_parameters(self.pixels, base_roi=roi)
+            params = estimate_parameters(self.pixels, base_roi=roi,
+                                         dmin=self.film_base if roi is None else None)
             return self.process(invert_negative(self.pixels, params))
         self.work("Inverting…", run, lambda result: self.show(result, "Color correction"))
 

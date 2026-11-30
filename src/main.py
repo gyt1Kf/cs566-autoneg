@@ -6,9 +6,15 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from color_correction import correct_color_exposure, save_rgb
+from color_correction import (
+    DEFAULT_BALANCE_STRENGTH,
+    DEFAULT_SATURATION,
+    correct_color_exposure,
+    save_rgb,
+)
 from negative_inversion import estimate_parameters, invert_negative, load_image
 from restoration import read_mask, restore_image
+from scan_preparation import prepare_scan
 
 
 def run_pipeline(
@@ -17,8 +23,12 @@ def run_pipeline(
     encoding="linear",
     base_roi=None,
     range_roi=None,
-    saturation=1.2,
+    saturation=DEFAULT_SATURATION,
     *,
+    balance_strength=DEFAULT_BALANCE_STRENGTH,
+    preparation=True,
+    crop=None,
+    rotation=0,
     restoration=True,
     damage_mask=None,
     sensitivity=1.0,
@@ -50,8 +60,12 @@ def run_pipeline(
 
     negative = load_image(input_path, encoding)
     params = estimate_parameters(negative, base_roi=base_roi, range_roi=range_roi)
-    positive = invert_negative(negative, params)
-    corrected = correct_color_exposure(positive, saturation=saturation)
+    prepared = prepare_scan(negative, automatic=preparation, crop=crop, rotation=rotation)
+    if range_roi is None and prepared.crop != (0, 0, negative.shape[1], negative.shape[0]):
+        params = estimate_parameters(prepared.image, dmin=params.dmin)
+    positive = invert_negative(prepared.image, params)
+    corrected = correct_color_exposure(positive, saturation=saturation,
+                                      balance_strength=balance_strength)
     metadata = {
         "inversion": asdict(params),
         "film_base_source": "base_roi" if base_roi else "input_percentiles",
@@ -59,11 +73,15 @@ def run_pipeline(
         "range_roi": range_roi,
         "encoding": encoding,
         "saturation": saturation,
+        "balance_strength": balance_strength,
+        "preparation": prepared.metadata(),
         "restoration": {"status": "disabled"},
     }
     result = None
     if restoration:
         mask = read_mask(damage_mask, negative.shape) if damage_mask else None
+        if mask is not None:
+            mask = prepared.transform_mask(mask)
         result = restore_image(corrected, mask=mask, sensitivity=sensitivity)
         metadata["restoration"] = result.metadata
     save_rgb(output_path, result.image if result else corrected)
@@ -85,7 +103,11 @@ def main():
     parser.add_argument("--encoding", choices=["srgb", "linear"], default="linear")
     parser.add_argument("--base-roi", nargs=4, type=int, metavar=("X", "Y", "W", "H"))
     parser.add_argument("--range-roi", nargs=4, type=int, metavar=("X", "Y", "W", "H"))
-    parser.add_argument("--saturation", type=float, default=1.2)
+    parser.add_argument("--saturation", type=float, default=DEFAULT_SATURATION)
+    parser.add_argument("--balance-strength", type=float, default=DEFAULT_BALANCE_STRENGTH)
+    parser.add_argument("--no-preparation", action="store_true")
+    parser.add_argument("--crop", nargs=4, type=int, metavar=("X", "Y", "W", "H"))
+    parser.add_argument("--rotate", type=int, choices=[0, 90, 180, 270], default=0)
     parser.add_argument("--no-restoration", action="store_true")
     parser.add_argument("--damage-mask", type=Path)
     parser.add_argument("--sensitivity", type=float, default=1.0)
@@ -100,6 +122,10 @@ def main():
             base_roi=tuple(args.base_roi) if args.base_roi else None,
             range_roi=tuple(args.range_roi) if args.range_roi else None,
             saturation=args.saturation,
+            balance_strength=args.balance_strength,
+            preparation=not args.no_preparation,
+            crop=tuple(args.crop) if args.crop else None,
+            rotation=args.rotate,
             restoration=not args.no_restoration,
             damage_mask=args.damage_mask,
             sensitivity=args.sensitivity,

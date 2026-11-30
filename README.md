@@ -3,9 +3,10 @@
 CS 566 project: automatic conversion of scanned color negative film into normal photos.
 
 Pipeline:
-1. Negative inversion + film base (orange mask) compensation, adapted from darktable's negadoctor
-2. Automatic color and exposure correction
-3. Dust and scratch detection and removal
+1. Conservative scan border trimming, with manual crop and rotation options
+2. Negative inversion + film base (orange mask) compensation, adapted from darktable's negadoctor
+3. Automatic color and exposure correction
+4. Dust and scratch detection and removal
 
 ## Setup
 
@@ -25,6 +26,12 @@ This saves the corrected image, a `_inverted.npy` file, a `_damage_mask.png`, an
 Input is read as linear by default, which is what `dng_to_png.py` outputs. For a normal sRGB scan (e.g. a JPEG from a scanner) add `--encoding srgb`.
 If the scan has unexposed film border, pass it with `--base-roi X Y W H` for a better film base estimate.
 
+Color correction uses partial white balancing (`--balance-strength 0.5`) and restrained saturation (`--saturation 0.8`) by default. Both are adjustable; `--balance-strength 1 --saturation 1.2` reproduces the previous color settings.
+
+Uniform borders are trimmed automatically when a clear rectangular frame is found. Use `--no-preparation` to keep the full scan, `--crop X Y W H` for an explicit crop, and `--rotate 90` (also 180 or 270) for clockwise rotation. Cropping happens before rotation; ROIs and supplied damage masks use original-scan coordinates.
+
+Run `python src/gui.py` for the editor, including crop, rotation, and neutral-reference adjustment. Select the scan encoding before opening; Auto assumes JPEG is sRGB and PNG/TIFF/NPY is linear.
+
 Inspect the damage mask: faint or colored defects may be missed. `--damage-mask path.png` supplies an original-scan-sized repair mask. Use `--no-restoration` to disable repair.
 
 Individual steps:
@@ -35,6 +42,7 @@ Individual steps:
 - `restoration.py` - dust/scratch detection and inpainting
 - `evaluate_restoration.py` - synthetic-damage evaluation
 - `evaluate.py` - runs color correction on BlueNeg and reports PSNR, SSIM, CIEDE2000 and a/b error against the pseudo ground truth
+- `evaluate_color.py` - compares previous/revised color settings and exports a searchable gallery, PNGs, CSV scores, and a reproducibility manifest; see `results/README.md`
 
 Run tests from the repository root with `python -m unittest discover -s tests -v`.
 
