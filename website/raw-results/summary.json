@@ -1,0 +1,77 @@
+{
+  "attempted": 12,
+  "processed": 12,
+  "scored": 12,
+  "alignment_failures": [],
+  "download_bytes": 6682793472,
+  "methods": {
+    "simple_inversion": {
+      "delta_e": 28.898823445988466,
+      "psnr": 8.58419447741465,
+      "ssim": 0.5147356936702868,
+      "chroma_error": 14.780782117737678
+    },
+    "inversion_only": {
+      "delta_e": 22.73440385869432,
+      "psnr": 13.422434848069175,
+      "ssim": 0.6865129998957699,
+      "chroma_error": 28.128065256486156
+    },
+    "previous_color": {
+      "delta_e": 18.371965476166775,
+      "psnr": 15.923930477524786,
+      "ssim": 0.6701160280393162,
+      "chroma_error": 16.231784848552685
+    },
+    "current_color": {
+      "delta_e": 16.435529558921427,
+      "psnr": 16.151564390364072,
+      "ssim": 0.7034291558374521,
+      "chroma_error": 13.587688373285607
+    },
+    "full_pipeline": {
+      "delta_e": 16.43507030479945,
+      "psnr": 16.152542269656827,
+      "ssim": 0.7032266675447943,
+      "chroma_error": 13.587622643562968
+    },
+    "darktable_default": {
+      "delta_e": 26.87843811482263,
+      "psnr": 9.9660427251308,
+      "ssim": 0.5587483950600952,
+      "chroma_error": 36.843836217026315
+    },
+    "darktable_calibrated": {
+      "delta_e": 13.812976581251482,
+      "psnr": 19.060946757083695,
+      "ssim": 0.7573564001200884,
+      "chroma_error": 14.792868044643532
+    }
+  },
+  "full_vs_simple": {
+    "better": 12,
+    "worse": 0,
+    "within_0.01": 0
+  },
+  "full_vs_inversion": {
+    "better": 11,
+    "worse": 1,
+    "within_0.01": 0
+  },
+  "current_vs_previous_color": {
+    "better": 12,
+    "worse": 0,
+    "within_0.01": 0
+  },
+  "full_vs_darktable": {
+    "better": 4,
+    "worse": 8,
+    "within_0.01": 0
+  },
+  "auto_crop_count": 0,
+  "mean_decode_seconds": 0.47215844091260806,
+  "mean_pipeline_seconds": 0.9741209304969137,
+  "mean_reduced_mask_fraction": 0.00022025855845693207,
+  "native_crop_count": 36,
+  "native_crops_with_edits": 5
+}

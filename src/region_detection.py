@@ -4,7 +4,7 @@ from skimage.segmentation import slic
 
 DEFAULT_THRESHOLD = 22
 DEFAULT_MIN_AREA = 300
-# Cap merges in preview pixels so a reference stays local to the clicked area.
+
 DEFAULT_MAX_AREA = 24000
 
 
@@ -21,7 +21,7 @@ class RegionGraph:
         self.color_sums = means.copy()
         means /= np.maximum(1, self.sizes[:, None])
 
-        # Record each touching pair once and visit the closest colors first.
+
         pairs = []
         for grid in (self.tiles, self.tiles.T):
             left, right = grid[:, :-1], grid[:, 1:]
@@ -56,7 +56,7 @@ class RegionGraph:
             if distance > threshold:
                 break
             a, b = root(a), root(b)
-            # Compare the growing regions as well to avoid chaining across gradients.
+
             if a != b and np.linalg.norm(totals[a]/size[a] - totals[b]/size[b]) <= threshold:
                 join(a, b)
         for _, a, b in self.edges:

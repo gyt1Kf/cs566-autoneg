@@ -74,6 +74,20 @@ def evaluate_image(reference, seed=566):
     )
 
 
+def save_comparison(path, images):
+    panels = []
+    labels = ("Reference", "Injected damage", "Automatic repair", "Detected mask")
+    for label, image in zip(labels, images):
+        height = round(image.shape[0] * 360 / image.shape[1])
+        panel = cv2.resize(image, (360, height))
+        panel = cv2.copyMakeBorder(panel, 30, 0, 0, 0, cv2.BORDER_CONSTANT,
+                                   value=(255, 255, 255))
+        cv2.putText(panel, label, (8, 21), cv2.FONT_HERSHEY_SIMPLEX,
+                    0.5, (0, 0, 0), 1, cv2.LINE_AA)
+        panels.append(panel)
+    save_rgb(path, np.hstack(panels))
+
+
 def main():
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("input", nargs="+", type=Path)
@@ -94,33 +108,9 @@ def main():
             metrics, images = evaluate_image(reference, args.seed + trial)
             records.append({"image": path.name, **metrics})
             if trial == 0:
-                panels = []
-                for label, image in zip(
-                    ("Reference", "Injected damage", "Automatic repair", "Detected mask"), images
-                ):
-                    panel = cv2.resize(image, (360, round(image.shape[0] * 360 / image.shape[1])))
-                    panel = cv2.copyMakeBorder(
-                        panel, 30, 0, 0, 0, cv2.BORDER_CONSTANT, value=(255, 255, 255)
-                    )
-                    cv2.putText(
-                        panel,
-                        label,
-                        (8, 21),
-                        cv2.FONT_HERSHEY_SIMPLEX,
-                        0.5,
-                        (0, 0, 0),
-                        1,
-                        cv2.LINE_AA,
-                    )
-                    panels.append(panel)
-                save_rgb(args.output / (path.stem + "_comparison.png"), np.hstack(panels))
-        print(
-            path.name,
-            "PSNR",
-            round(metrics["damaged"]["psnr"], 2),
-            "->",
-            round(metrics["automatic"]["psnr"], 2),
-        )
+                save_comparison(args.output / (path.stem + "_comparison.png"), images)
+        print(path.name, "PSNR", round(metrics["damaged"]["psnr"], 2),
+              "->", round(metrics["automatic"]["psnr"], 2))
     summary = {
         "images": len(args.input),
         "trials_per_image": args.trials,

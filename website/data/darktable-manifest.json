@@ -1,0 +1,440 @@
+{
+  "version": "darktable 5.6.2",
+  "input_profile": "linear Rec.709 RGB (explicit colorin profile)",
+  "working_profile": "linear Rec.2020 RGB",
+  "output_profile": "sRGB",
+  "output_bits": 16,
+  "tone_mapping": "disabled; workflow none; only colorin and negadoctor in XMP history",
+  "calibration": "Robust .1/99.9 percentile statistics in darktable-exported linear Rec.2020. Final calibrated_roi excludes 5% on each edge from density/white-point sampling and follows native picker formulas without imposing a slider-range clamp on the white-balance result. No reference images used.",
+  "methods": {
+    "default": "negadoctor factory defaults, enabled",
+    "calibrated_roi": "Picker-formula calibration on the central 90% of the scan, excluding frame edges from density-range/white-point sampling; film base estimated from full scan. Uses unclamped picker-derived WB, as in darktable source. Default paper gamma 4."
+  },
+  "images": [
+    {
+      "image": "19930125-05-hk",
+      "input_sha256": "c74b02e02306207f0664ba09f8e704271e81d031280642231cf87ab6ddedd3a4",
+      "darktable_settings": {
+        "default": {
+          "dmin": [
+            1.0,
+            0.45,
+            0.25
+          ],
+          "dmax": 2.046,
+          "offset": -0.05,
+          "black": 0.0755,
+          "gamma": 4.0,
+          "soft_clip": 0.75,
+          "exposure": 0.9245
+        },
+        "calibrated_roi": {
+          "dmin": [
+            0.4054749675745806,
+            0.22883041123064118,
+            0.17116656748302542
+          ],
+          "dmax": 0.5772227010108355,
+          "offset": 0.02180318688941183,
+          "black": 0.10000000000000045,
+          "gamma": 4.0,
+          "soft_clip": 0.75,
+          "exposure": 0.9585069743105996,
+          "wb_high": [
+            1.0,
+            1.0333747259646078,
+            2.312709379370508
+          ]
+        }
+      },
+      "autoneg": {
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "dust_removal": false
+      },
+      "calibrated_sampling_roi": [
+        40,
+        26,
+        720,
+        485
+      ]
+    },
+    {
+      "image": "19941217A-13-tokyo",
+      "input_sha256": "1e5ac4f1fc8654a656be7900fa027da3c8b72e8eff63e4a72836414db21ac6df",
+      "darktable_settings": {
+        "default": {
+          "dmin": [
+            1.0,
+            0.45,
+            0.25
+          ],
+          "dmax": 2.046,
+          "offset": -0.05,
+          "black": 0.0755,
+          "gamma": 4.0,
+          "soft_clip": 0.75,
+          "exposure": 0.9245
+        },
+        "calibrated_roi": {
+          "dmin": [
+            0.3265339284351884,
+            0.18313878080415044,
+            0.18149080643930723
+          ],
+          "dmax": 0.7901973171503331,
+          "offset": 0.002547355652750138,
+          "black": 0.10000000000000045,
+          "gamma": 4.0,
+          "soft_clip": 0.75,
+          "exposure": 0.9595464320230376,
+          "wb_high": [
+            1.0,
+            1.0231585765414988,
+            2.8077920558522984
+          ]
+        }
+      },
+      "autoneg": {
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "dust_removal": false
+      },
+      "calibrated_sampling_roi": [
+        40,
+        26,
+        720,
+        485
+      ]
+    },
+    {
+      "image": "19941220D-18-kamakura",
+      "input_sha256": "aca40d85bf71890f98fb4b1bf346ee9b812499273fba534a5d50d8d9248011dd",
+      "darktable_settings": {
+        "default": {
+          "dmin": [
+            1.0,
+            0.45,
+            0.25
+          ],
+          "dmax": 2.046,
+          "offset": -0.05,
+          "black": 0.0755,
+          "gamma": 4.0,
+          "soft_clip": 0.75,
+          "exposure": 0.9245
+        },
+        "calibrated_roi": {
+          "dmin": [
+            0.34586100556954547,
+            0.20328068970778973,
+            0.18776226443884947
+          ],
+          "dmax": 0.7084283981525112,
+          "offset": -0.0033715157917829975,
+          "black": 0.0999999999999999,
+          "gamma": 4.0,
+          "soft_clip": 0.75,
+          "exposure": 0.9592581916182678,
+          "wb_high": [
+            1.0106908132420471,
+            1.0,
+            2.4447618570086513
+          ]
+        }
+      },
+      "autoneg": {
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "dust_removal": false
+      },
+      "calibrated_sampling_roi": [
+        100,
+        66,
+        1800,
+        1197
+      ]
+    },
+    {
+      "image": "19960815F-37-golden-gate",
+      "input_sha256": "2d1b3dd4f508b253c5b2c0676aebc8f7b17fd23a75a0008a5881ccf53ebe9d07",
+      "darktable_settings": {
+        "default": {
+          "dmin": [
+            1.0,
+            0.45,
+            0.25
+          ],
+          "dmax": 2.046,
+          "offset": -0.05,
+          "black": 0.0755,
+          "gamma": 4.0,
+          "soft_clip": 0.75,
+          "exposure": 0.9245
+        },
+        "calibrated_roi": {
+          "dmin": [
+            0.34548563363088536,
+            0.18458234531166987,
+            0.15819639887083345
+          ],
+          "dmax": 0.6179493427500543,
+          "offset": 0.003683616709310416,
+          "black": 0.10000000000000067,
+          "gamma": 4.0,
+          "soft_clip": 0.75,
+          "exposure": 0.9587100673907297,
+          "wb_high": [
+            1.0,
+            1.0223306027962447,
+            3.597084200484107
+          ]
+        }
+      },
+      "autoneg": {
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "dust_removal": false
+      },
+      "calibrated_sampling_roi": [
+        40,
+        26,
+        720,
+        485
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "command": [
+        "/private/tmp/cs566-darktable/darktable.app/Contents/MacOS/darktable-cli",
+        "inputs/19930125-05-hk.png",
+        "sidecars/19930125-05-hk_default.xmp",
+        "exports/19930125-05-hk_default.png",
+        "--apply-custom-presets",
+        "false",
+        "--icc-type",
+        "SRGB",
+        "--verbose",
+        "--core",
+        "--configdir",
+        "config",
+        "--cachedir",
+        "cache",
+        "--library",
+        ":memory:",
+        "--disable-opencl",
+        "--conf",
+        "plugins/darkroom/workflow=none",
+        "--conf",
+        "plugins/imageio/format/png/bpp=16"
+      ],
+      "returncode": 0,
+      "output": "exports/19930125-05-hk_default.png",
+      "sha256": "2c1d8aa60222ffaac181ff83668f2e7662b9b5f174fe795cdd731a42ca118011"
+    },
+    {
+      "command": [
+        "/private/tmp/cs566-darktable/darktable.app/Contents/MacOS/darktable-cli",
+        "inputs/19941217A-13-tokyo.png",
+        "sidecars/19941217A-13-tokyo_default.xmp",
+        "exports/19941217A-13-tokyo_default.png",
+        "--apply-custom-presets",
+        "false",
+        "--icc-type",
+        "SRGB",
+        "--verbose",
+        "--core",
+        "--configdir",
+        "config",
+        "--cachedir",
+        "cache",
+        "--library",
+        ":memory:",
+        "--disable-opencl",
+        "--conf",
+        "plugins/darkroom/workflow=none",
+        "--conf",
+        "plugins/imageio/format/png/bpp=16"
+      ],
+      "returncode": 0,
+      "output": "exports/19941217A-13-tokyo_default.png",
+      "sha256": "4b25284493b0ca9cd50f7ebe29b31ae053744e02964059eca1220173d219f48d"
+    },
+    {
+      "command": [
+        "/private/tmp/cs566-darktable/darktable.app/Contents/MacOS/darktable-cli",
+        "inputs/19941220D-18-kamakura.png",
+        "sidecars/19941220D-18-kamakura_default.xmp",
+        "exports/19941220D-18-kamakura_default.png",
+        "--apply-custom-presets",
+        "false",
+        "--icc-type",
+        "SRGB",
+        "--verbose",
+        "--core",
+        "--configdir",
+        "config",
+        "--cachedir",
+        "cache",
+        "--library",
+        ":memory:",
+        "--disable-opencl",
+        "--conf",
+        "plugins/darkroom/workflow=none",
+        "--conf",
+        "plugins/imageio/format/png/bpp=16"
+      ],
+      "returncode": 0,
+      "output": "exports/19941220D-18-kamakura_default.png",
+      "sha256": "ce7bf2d37bbd79bac887cb2fc8fb670b7f8d876324c282c4c4721def3cac9da6"
+    },
+    {
+      "command": [
+        "/private/tmp/cs566-darktable/darktable.app/Contents/MacOS/darktable-cli",
+        "inputs/19960815F-37-golden-gate.png",
+        "sidecars/19960815F-37-golden-gate_default.xmp",
+        "exports/19960815F-37-golden-gate_default.png",
+        "--apply-custom-presets",
+        "false",
+        "--icc-type",
+        "SRGB",
+        "--verbose",
+        "--core",
+        "--configdir",
+        "config",
+        "--cachedir",
+        "cache",
+        "--library",
+        ":memory:",
+        "--disable-opencl",
+        "--conf",
+        "plugins/darkroom/workflow=none",
+        "--conf",
+        "plugins/imageio/format/png/bpp=16"
+      ],
+      "returncode": 0,
+      "output": "exports/19960815F-37-golden-gate_default.png",
+      "sha256": "0c826bb985d30069371b6ecd1534fd5ded2d60877ea6071f0d8836fd76bf8fb5"
+    },
+    {
+      "command": [
+        "/private/tmp/cs566-darktable/darktable.app/Contents/MacOS/darktable-cli",
+        "inputs/19930125-05-hk.png",
+        "sidecars/19930125-05-hk_calibrated_roi.xmp",
+        "exports/19930125-05-hk_calibrated_roi.png",
+        "--apply-custom-presets",
+        "false",
+        "--icc-type",
+        "SRGB",
+        "--verbose",
+        "--core",
+        "--configdir",
+        "config",
+        "--cachedir",
+        "cache",
+        "--library",
+        ":memory:",
+        "--disable-opencl",
+        "--conf",
+        "plugins/darkroom/workflow=none",
+        "--conf",
+        "plugins/imageio/format/png/bpp=16"
+      ],
+      "returncode": 0,
+      "output": "exports/19930125-05-hk_calibrated_roi.png",
+      "sha256": "dd18480f28940c14b76fa87d49b0ab94cb84aa750de2915faa57576bcfc7d742"
+    },
+    {
+      "command": [
+        "/private/tmp/cs566-darktable/darktable.app/Contents/MacOS/darktable-cli",
+        "inputs/19941217A-13-tokyo.png",
+        "sidecars/19941217A-13-tokyo_calibrated_roi.xmp",
+        "exports/19941217A-13-tokyo_calibrated_roi.png",
+        "--apply-custom-presets",
+        "false",
+        "--icc-type",
+        "SRGB",
+        "--verbose",
+        "--core",
+        "--configdir",
+        "config",
+        "--cachedir",
+        "cache",
+        "--library",
+        ":memory:",
+        "--disable-opencl",
+        "--conf",
+        "plugins/darkroom/workflow=none",
+        "--conf",
+        "plugins/imageio/format/png/bpp=16"
+      ],
+      "returncode": 0,
+      "output": "exports/19941217A-13-tokyo_calibrated_roi.png",
+      "sha256": "842242c9ee78bb2098dc5a107ddb79e23ebc969f7a8e94e8dfdda7ec0b91f054"
+    },
+    {
+      "command": [
+        "/private/tmp/cs566-darktable/darktable.app/Contents/MacOS/darktable-cli",
+        "inputs/19941220D-18-kamakura.png",
+        "sidecars/19941220D-18-kamakura_calibrated_roi.xmp",
+        "exports/19941220D-18-kamakura_calibrated_roi.png",
+        "--apply-custom-presets",
+        "false",
+        "--icc-type",
+        "SRGB",
+        "--verbose",
+        "--core",
+        "--configdir",
+        "config",
+        "--cachedir",
+        "cache",
+        "--library",
+        ":memory:",
+        "--disable-opencl",
+        "--conf",
+        "plugins/darkroom/workflow=none",
+        "--conf",
+        "plugins/imageio/format/png/bpp=16"
+      ],
+      "returncode": 0,
+      "output": "exports/19941220D-18-kamakura_calibrated_roi.png",
+      "sha256": "be1b4ff9ff7536e26867471fc445fd52f5add0227c320a1f3bd662822f0975ec"
+    },
+    {
+      "command": [
+        "/private/tmp/cs566-darktable/darktable.app/Contents/MacOS/darktable-cli",
+        "inputs/19960815F-37-golden-gate.png",
+        "sidecars/19960815F-37-golden-gate_calibrated_roi.xmp",
+        "exports/19960815F-37-golden-gate_calibrated_roi.png",
+        "--apply-custom-presets",
+        "false",
+        "--icc-type",
+        "SRGB",
+        "--verbose",
+        "--core",
+        "--configdir",
+        "config",
+        "--cachedir",
+        "cache",
+        "--library",
+        ":memory:",
+        "--disable-opencl",
+        "--conf",
+        "plugins/darkroom/workflow=none",
+        "--conf",
+        "plugins/imageio/format/png/bpp=16"
+      ],
+      "returncode": 0,
+      "output": "exports/19960815F-37-golden-gate_calibrated_roi.png",
+      "sha256": "2e6e819a9ec2a2f0bebcbb9d0943f2014a7d35067c2cee458686e72ab0368465"
+    }
+  ],
+  "autoneg_source_hashes": {
+    "negative_inversion.py": "6319bd623af0d8fbe8f82d0c364321fcbd1a924e82b34d5bf7b45fa7190b5b94",
+    "color_correction.py": "ae021dc8c0e1f586b527cba291c9fb9adba69a865d7300e10df6bdf650571df0"
+  },
+  "release_sha256": "6ff88e58a2a59cb07b0a1502fea7205e68cd783380a33a3ce7bda68ec29def0c",
+  "release_url": "https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-arm64.dmg",
+  "run_date": "2026-11-29"
+}

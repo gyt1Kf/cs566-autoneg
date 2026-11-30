@@ -1,0 +1,35 @@
+{
+  "planned": 32,
+  "processed": 32,
+  "scored": 32,
+  "activated": 5,
+  "pixel_identical": 27,
+  "alignment_failures": [],
+  "better": 1,
+  "worse": 4,
+  "within_0.01": 27,
+  "all_means": {
+    "fixed": {
+      "delta_e": 12.116210089556214,
+      "psnr": 18.870859396728648,
+      "ssim": 0.7238340467906226
+    },
+    "adaptive": {
+      "delta_e": 12.285871011017775,
+      "psnr": 18.709794171385347,
+      "ssim": 0.7225461624323127
+    }
+  },
+  "activated_means": {
+    "fixed": {
+      "delta_e": 15.603850508595361,
+      "psnr": 16.204954585339255,
+      "ssim": 0.6994461441942799
+    },
+    "adaptive": {
+      "delta_e": 16.689680405949353,
+      "psnr": 15.174137143142113,
+      "ssim": 0.6912036843010967
+    }
+  }
+}

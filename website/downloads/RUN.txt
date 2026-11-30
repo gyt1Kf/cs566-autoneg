@@ -1,0 +1,22 @@
+AutoNeg executable Python package
+
+Requires Python 3.10+ with Tk and the packages in requirements.txt. Tested with Python 3.12.14 on macOS arm64. This is an executable Python archive, not a standalone native binary.
+
+Create an environment and install dependencies:
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+
+Launch the desktop UI:
+python AutoNeg.pyz
+
+Or process the included sample:
+python AutoNeg.pyz sample-negative.png positive.png
+
+On Windows, activate with .venv\Scripts\activate instead. Python must include Tk for the UI; CLI conversion does not need it.
+
+The UI supports scan preparation, inversion, color correction, optional dust/scratch removal, a manual neutral reference, and PNG export. Auto encoding treats PNG/TIFF/NPY as linear and JPEG as sRGB; choose explicitly when needed. Advanced CLI controls are described in the source README.
+
+The inversion is adapted from darktable negadoctor (GPL-3.0-or-later). BlueNeg sample: Copyrighted by Tien-Tsin Wong. See the included dataset license.
+
+The final CLI and editor use print rendering. For fixed tone, add --tone film to the command-line invocation. The unsuccessful adaptive mode has been removed.

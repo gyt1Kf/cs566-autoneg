@@ -5,13 +5,14 @@ import warnings
 
 import numpy as np
 
+from scan_analysis import estimate_film_base
+
 THRESHOLD = 2.0 ** -32
 ROI = tuple[int, int, int, int]
 
 
 @dataclass(frozen=True)
 class InversionParameters:
-    """Dmin: linear RGB film base; dmax: log10 density range; offset: bias."""
 
     dmin: tuple[float, float, float]
     dmax: float
@@ -62,46 +63,40 @@ def estimate_parameters(
     low_percentile: float = 0.1,
     high_percentile: float = 99.9,
 ) -> InversionParameters:
-    """Estimate parameters; explicit dmin/dmax/offset override estimation.
-
-    base_roi should contain ONLY unexposed film, not the illuminated area
-    outside the film. range_roi should contain the actual photograph.
-    Percentiles are computed independently per RGB channel.
-    """
     image = _validate_image(negative_linear)
     if not 0 <= low_percentile < high_percentile <= 100:
         raise ValueError("Require 0 <= low percentile < high percentile <= 100.")
     if dmin is not None and base_roi is not None:
         raise ValueError("Use either dmin or base_roi, not both.")
 
-    # STEP 1: Measure the film base, equivalent to negadoctor's Dmin picker.
+
     if dmin is not None:
         base = np.asarray(dmin, dtype=np.float64)
     elif base_roi is not None:
         base = _region(image, base_roi).mean(axis=(0, 1))
     else:
-        warnings.warn(
-            "Dmin is approximated from bright channel percentiles. For reliable "
-            "film-base compensation, supply --base-roi x y w h on bare film "
-            "or --dmin R G B in linear units.", stacklevel=2,
-        )
-        base = np.percentile(image, high_percentile, axis=(0, 1))
+        base, source = estimate_film_base(image, high_percentile)
+        if source == "input_percentiles":
+            warnings.warn(
+                "Dmin is approximated from bright channel percentiles. For reliable "
+                "film-base compensation, supply --base-roi x y w h on bare film "
+                "or --dmin R G B in linear units.", stacklevel=2,
+            )
     _validate_parameters(InversionParameters(tuple(base), 1.0, 0.0))
 
-    # STEP 2: Measure transmission extrema in the photograph region.
+
     pixels = _region(image, range_roi)
     low = np.maximum(np.percentile(pixels, low_percentile, axis=(0, 1)), THRESHOLD)
     high = np.maximum(np.percentile(pixels, high_percentile, axis=(0, 1)), THRESHOLD)
 
-    # STEP 3: Port apply_auto_Dmax(): darkest transmission gives max density.
-    # Difference of logs is equivalent to log10(base / low), avoiding overflow.
+
     density_max = np.log10(base) - np.log10(low)
     density_range = float(np.max(density_max)) if dmax is None else float(dmax)
     if not np.isfinite(density_range) or density_range <= 1e-12:
         raise ValueError("Cannot estimate a positive density range. Check the "
                          "film-base sample or provide a positive --dmax.")
 
-    # STEP 4: Port apply_auto_offset(): place the low-density end near black.
+
     density_min = np.log10(base) - np.log10(high)
     bias = float(np.min(density_min / density_range)) if offset is None else float(offset)
     params = InversionParameters(tuple(float(v) for v in base), density_range, bias)
@@ -113,49 +108,38 @@ def invert_negative(
     negative_linear: np.ndarray,
     params: InversionParameters,
 ) -> np.ndarray:
-    """Invert linear RGB with fixed params; return a float32 RGB intermediate.
-
-    Does not modify input. Reuse params for frames with the same film and
-    scan settings when consistent rendering across a roll is desired.
-    """
     image = _validate_image(negative_linear)
     base = _validate_parameters(params)
 
-    # STEP 5: Normalize by the orange film base and convert to log10 density.
+
     density = np.log10(base) - np.log10(np.maximum(image, THRESHOLD))
 
-    # STEP 6: Scale density and compensate scanner exposure in log space.
+
     exponent = -density / params.dmax + params.offset
 
-    # STEP 7: Simulate neutral printing: 1 - 10**exponent reverses brightness.
-    # For exponent >= 0 the source clamps the negative result to zero.
-    # Clipping the exponent first avoids overflow and has the same result.
-    # expm1 improves precision near black compared with subtracting from one.
+
     positive = -np.expm1(np.minimum(exponent, 0.0) * np.log(10.0))
     return positive.astype(np.float32)
 
 
 def srgb_to_linear(encoded: np.ndarray) -> np.ndarray:
-    """Decode the standard sRGB transfer function; no ICC conversion."""
     x = np.asarray(encoded, dtype=np.float64)
     return np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
 
 
 def linear_to_srgb(linear: np.ndarray) -> np.ndarray:
-    """Encode a display preview, clipping only at the export boundary."""
     x = np.clip(linear, 0.0, 1.0)
     return np.where(x <= 0.0031308, 12.92 * x, 1.055 * x ** (1 / 2.4) - 0.055)
 
 
 def load_image(path: Path, encoding: str) -> np.ndarray:
-    """Read float .npy, 8/16-bit RGB PNG/TIFF, or 8-bit JPEG."""
     if path.suffix.lower() == ".npy":
         array = np.load(path, allow_pickle=False)
         if array.dtype.kind != "f":
             raise ValueError(".npy input must contain floating-point RGB values.")
     elif path.suffix.lower() in {".png", ".tif", ".tiff"}:
-        # Pillow can silently reduce 16-bit RGB PNG to 8 bits. OpenCV's
-        # unchanged loader preserves uint16; convert BGR to our RGB interface.
+
+
         try:
             import cv2
         except ImportError as error:
@@ -170,7 +154,7 @@ def load_image(path: Path, encoding: str) -> np.ndarray:
             raise ValueError("PNG/TIFF must have three RGB channels, without alpha.")
         if raw.dtype not in (np.dtype("uint8"), np.dtype("uint16")):
             raise ValueError("PNG/TIFF must use 8-bit or 16-bit integer channels.")
-        scale = np.iinfo(raw.dtype).max  # 255 or 65535, not the image maximum
+        scale = np.iinfo(raw.dtype).max
         array = raw[..., ::-1].astype(np.float64) / scale
     else:
         from PIL import Image

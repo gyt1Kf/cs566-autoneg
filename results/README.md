@@ -1,19 +1,15 @@
-Open `color-evaluation/index.html` for the color comparison gallery. It includes all 491 previews, per-image corrected PNGs, scores for the 247 pairs with pseudo-ground-truth references, and four negative-pipeline controls. The 244 unpaired previews are visual/processing checks only.
+# Evaluation results
 
-Files in `color-evaluation/`:
+The final report is in [website/final-results](../website/final-results/index.html). It includes all 62 RAW comparisons, the eight additional RAW checks, per-image metrics, and the 22 matched calibrated-negadoctor comparisons. The selected print renderer is the CLI and editor default. Fixed tone remains available with `--tone film`.
 
-- `summary.json`: overall and per-group metrics
-- `metrics.csv`: per-image scores, outcomes, and clipping measurements
-- `manifest.json`: source hashes, settings, alignment transforms, and input hashes
-- `split.json`: the existing development/evaluation split by film roll
-- `comparisons/`, `corrected/`, `negative-controls/`: images and full-pipeline diagnostics
+`color-evaluation/` contains the separate color-only benchmark: 491 already-inverted previews, including 247 paired references. Its main files are `index.html`, `metrics.csv`, `summary.json`, and `manifest.json`. The 244 unpaired images provide visual checks only.
 
-Re-run from the repository root into a new, empty output directory:
+To rerun preview correction into a new directory:
 
 ```
-python src/evaluate_color.py --input data/blueneg/negative-preview-8bit --reference data/blueneg/pseudogt-8bit --split results/color-evaluation/split.json --negative-controls data/samples/negative --output results/color-evaluation-new
+python src/evaluate_color.py --input data/blueneg/negative-preview-8bit --reference data/blueneg/pseudogt-8bit --split results/color-evaluation/split.json --output results/color-evaluation-new
 ```
 
-Previous settings are balance strength 1.0 / saturation 1.2; revised settings are 0.5 / 0.8. Scoring uses fixed registration shared by both outputs, valid overlap, and a maximum reference side of 480 pixels. Failed alignments are reported and excluded. These are already-inverted previews; the scored comparison evaluates color correction, not the entire negative pipeline.
+The website also includes 12 synthetic restoration trials, film-base controls, and earlier conversion experiments. Historical adaptive and conservative tone results are retained for comparison; neither is a final application mode.
 
-The added 194 blue-intact previews are from [BlueNeg](https://huggingface.co/datasets/ttgroup/blueneg-release). Dataset provenance is recorded in `data/blueneg/source-manifest.json`. Images are Copyrighted by Tien-Tsin Wong. Generated results and downloaded images remain ignored by Git.
+Metrics use shared registration and valid-overlap masks against approximate references. These experiments do not establish performance on unseen scanners or film stocks. Generated results and datasets are ignored by Git. BlueNeg photographs are Copyrighted by Tien-Tsin Wong.

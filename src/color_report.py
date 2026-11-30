@@ -54,7 +54,6 @@ def write_report(output, summary, records):
         metric = f"{values['before_delta_e']:.2f} → {values['after_delta_e']:.2f}" if values['paired'] else 'Not scored'
         table.append(f'<tr><td>{html.escape(group)}</td><td>{values["images"]}</td><td>{values["paired"]}</td>'
                      f'<td>{values["improved"]} / {values["worse"]}</td><td>{metric}</td></tr>')
-    controls = '<p><a href="negative-controls/index.html">Four negative-scan pipeline controls</a></p>' if (output / 'negative-controls/index.html').exists() else ''
     document = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AutoNeg · Color evaluation</title><style>
 body{font:16px/1.5 system-ui,sans-serif;background:#f3f4f6;color:#18212b;margin:0}main{max-width:1280px;margin:auto;padding:32px}
@@ -70,7 +69,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px;bord
 <p>Settings are frozen: previous balance 1.0 / saturation 1.2; revised balance 0.5 / saturation 0.8. No settings were tuned on the added images.</p>
 <p>These inputs are already-inverted previews. Scores assess color correction only. Images without references are not included in improvement counts. Reference images are pseudo-ground truth.</p>
 <p>Both corrections use the same alignment and valid overlap. Scores use reference images reduced to at most __SIDE__ pixels; corrected PNGs retain source dimensions. Alignment failures are listed and not scored.</p>
-<p><a href="summary.json">Summary JSON</a> · <a href="metrics.csv">Per-image CSV</a> · <a href="manifest.json">Reproduction manifest</a> · <a href="split.json">Development/evaluation split</a></p>__CONTROLS__</header>
+<p><a href="summary.json">Summary JSON</a> · <a href="metrics.csv">Per-image CSV</a> · <a href="manifest.json">Reproduction manifest</a> · <a href="split.json">Development/evaluation split</a></p></header>
 <section class="summary"><h2>Coverage</h2><div style="overflow:auto"><table><tr><th>Group</th><th>Images</th><th>Scored pairs</th><th>Better / worse</th><th>Mean ΔE00</th></tr>__TABLE__</table></div>
 <p>Development and evaluation are grouped by film roll. This dataset was used in earlier iterations; these groups describe the most recent parameter-selection split. The added blue-intact subset is unpaired.</p></section>
 <div class="filters"><input id="search" aria-label="Search filenames" placeholder="Search image or location"><select id="group" aria-label="Filter group"><option value="">All groups</option>__OPTIONS__</select><select id="outcome" aria-label="Filter outcome"><option value="">All outcomes</option><option>improved</option><option>worse</option><option>unchanged</option><option>unpaired</option><option>alignment_failed</option><option>error</option></select><span id="count"></span></div>
@@ -85,7 +84,7 @@ for(const id of ['search','group','outcome'])document.getElementById(id).addEven
                     '__BETTER__': str(paired['improved']), '__WORSE__': str(paired['worse']),
                     '__ERROR__': f"{paired['before_delta_e']:.2f} → {paired['after_delta_e']:.2f}" if paired['paired'] else 'N/A',
                     '__SIDE__': str(summary['max_side']), '__TABLE__': ''.join(table),
-                    '__OPTIONS__': options, '__CARDS__': ''.join(cards), '__CONTROLS__': controls}
+                    '__OPTIONS__': options, '__CARDS__': ''.join(cards)}
     for token, value in replacements.items():
         document = document.replace(token, value)
     (output / 'index.html').write_text(document)

@@ -1,0 +1,10 @@
+{
+  "raw_images": 54,
+  "auto_film_border": 0,
+  "pixel_identical_to_fixed": 54,
+  "delta_e_better": 0,
+  "delta_e_worse": 0,
+  "controlled_cases": 12,
+  "controlled_auto_detected": 12,
+  "controlled_known_base_outputs_identical": 12
+}

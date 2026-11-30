@@ -1,19 +1,7 @@
-"""Compare inversion and color correction against reference images."""
-
-import argparse
-from collections import defaultdict
-from pathlib import Path
-
 import cv2
 import numpy as np
 from skimage.color import deltaE_ciede2000, rgb2lab
 from skimage.metrics import peak_signal_noise_ratio, structural_similarity
-
-from color_correction import correct_color_exposure, save_rgb
-from negative_inversion import load_image
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-BLUENEG = PROJECT_ROOT / "data" / "blueneg"
 
 
 def read_rgb(path):
@@ -69,57 +57,3 @@ def scores(image, reference, valid=None):
     delta_e = deltaE_ciede2000(lab_reference, lab_image)[valid].mean()
     chroma = np.linalg.norm(lab_image[..., 1:] - lab_reference[..., 1:], axis=2)[valid].mean()
     return psnr, ssim, delta_e, chroma
-
-
-def format_scores(values):
-    psnr, ssim, delta_e, chroma = values
-    return f"PSNR {psnr:.2f} SSIM {ssim:.3f} dE00 {delta_e:.2f} dab {chroma:.2f}"
-
-
-def main():
-    parser = argparse.ArgumentParser(add_help=False)
-    parser.add_argument("--input", type=Path, default=BLUENEG / "negative-preview-8bit" / "blue-corrupted")
-    parser.add_argument("--reference", type=Path, default=BLUENEG / "pseudogt-8bit" / "blue-corrupted")
-    parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "results")
-    args = parser.parse_args()
-
-    rolls = defaultdict(list)
-    for reference_path in sorted(args.reference.glob("*.png")):
-        name = reference_path.name.split(".")[0]
-        candidates = sorted(args.input.glob(f"{name}.*png"))
-        if not candidates:
-            print(f"Skipped {name}: no input image")
-            continue
-        input_path = candidates[0]
-
-        reference = read_rgb(reference_path)
-        before = read_rgb(input_path)
-        after = correct_color_exposure(load_image(input_path, "srgb"))
-
-        homography = find_homography(before, reference)
-        if homography is None:
-            print(f"Skipped {name}: alignment failed")
-            continue
-        valid = alignment_mask(before, reference, homography)
-        if valid.mean() < 0.5:
-            print(f"Skipped {name}: insufficient aligned overlap")
-            continue
-        before = align(before, reference, homography)
-        after = align(after, reference, homography)
-
-        score_before = scores(before, reference, valid)
-        score_after = scores(after, reference, valid)
-        rolls[name.split("-")[0]].append(score_before + score_after)
-        print(f"{name}: before {format_scores(score_before)} | after {format_scores(score_after)}")
-
-        save_rgb(args.output / f"{name}.corrected.png", after)
-
-    print()
-    for roll, values in sorted(rolls.items()):
-        mean = np.mean(values, axis=0)
-        print(f"{roll} ({len(values)} images): before {format_scores(mean[:4])} | "
-              f"after {format_scores(mean[4:])}")
-
-
-if __name__ == "__main__":
-    main()

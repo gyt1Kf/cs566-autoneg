@@ -1,0 +1,32 @@
+{
+  "python": "3.12.14",
+  "rawpy": "0.28.0",
+  "opencv": "5.1.0",
+  "numpy": "2.5.5",
+  "darktable": "darktable 5.6.2",
+  "decode": {
+    "output_bps": 16,
+    "gamma": [
+      1,
+      1
+    ],
+    "no_auto_bright": true,
+    "use_camera_wb": false,
+    "use_auto_wb": false,
+    "user_wb": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "output_color": "sRGB primaries, linear transfer"
+  },
+  "script_sha256": "6b7a5a5c1c573944975033e691b7c52559ffff6fbab6d912a07dae624af18ebd",
+  "command": [
+    "raw-evaluation/evaluate_raw.py",
+    "--repo",
+    "/Users/marcowang/Documents/GitHub/cs566-autoneg",
+    "--darktable",
+    "/Volumes/darktable/darktable.app/Contents/MacOS/darktable-cli"
+  ]
+}

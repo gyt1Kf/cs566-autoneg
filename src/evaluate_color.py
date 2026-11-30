@@ -1,9 +1,6 @@
 import argparse
-import contextlib
 import csv
 import hashlib
-import html
-import io
 import json
 import platform
 import sys
@@ -22,7 +19,6 @@ from color_correction import (
 )
 from color_report import save_comparison, write_report
 from evaluate import align, alignment_mask, find_homography, read_rgb, scores
-from main import run_pipeline
 from negative_inversion import load_image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,7 +39,6 @@ def aggregate(records):
         for metric in METRICS:
             values = [r[stage][metric] for r in paired if r[stage][metric] is not None]
             result[f'{stage}_{metric}'] = float(np.mean(values)) if values else None
-    for stage in ('before', 'after'):
         values = [r[f'{stage}_clipped_fraction'] for r in records if f'{stage}_clipped_fraction' in r]
         result[f'{stage}_clipped_fraction'] = float(np.mean(values)) if values else None
     return result
@@ -102,34 +97,11 @@ def process_image(path, reference, group, output, max_side):
     return row
 
 
-def negative_controls(folder, output):
-    destination = output / 'negative-controls'
-    destination.mkdir()
-    cards = []
-    for path in sorted(folder.glob('*.png')):
-        target = destination / path.name
-        with contextlib.redirect_stdout(io.StringIO()):
-            run_pipeline(path, target, diagnostics=True)
-        positive = np.load(destination / (path.stem + '_inverted.npy'))
-        before = correct_color_exposure(positive, saturation=1.2, balance_strength=1)
-        after = read_rgb(destination / (path.stem + '_before_restoration.png'))
-        comparison = path.stem + '_comparison.jpg'
-        save_comparison(destination / comparison, [before, after, read_rgb(target)],
-                        ['Previous color', 'Revised color', 'Revised + repair'])
-        cards.append(f'<h2>{html.escape(path.name)}</h2><img style="max-width:100%" src="{comparison}">')
-    document = ('<!doctype html><meta charset="utf-8"><title>Negative pipeline controls</title>'
-                '<body style="font-family:system-ui;margin:32px"><a href="../index.html">Back to results</a>'
-                '<h1>Negative-scan pipeline controls</h1><p>Full pipeline smoke checks; no reference accuracy scores.</p>'
-                + ''.join(cards) + '<p>BlueNeg images: Copyrighted by Tien-Tsin Wong.</p></body>')
-    (destination / 'index.html').write_text(document)
-
-
 def main():
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument('--input', type=Path, nargs='+', required=True)
     parser.add_argument('--reference', type=Path)
     parser.add_argument('--split', type=Path)
-    parser.add_argument('--negative-controls', type=Path)
     parser.add_argument('--output', type=Path, default=ROOT / 'results/color-evaluation')
     parser.add_argument('--max-side', type=int, default=480)
     parser.add_argument('--workers', type=int, default=4)
@@ -152,7 +124,12 @@ def main():
 
     def process(path):
         reference = references.get(name_of(path))
-        group = split.get(name_of(path) + '.pseudogt.png', 'paired') if reference else 'new_intact' if path.parent.name == 'blue-intact' else 'unpaired_corrupted'
+        if reference:
+            group = split.get(name_of(path) + '.pseudogt.png', 'paired')
+        elif path.parent.name == 'blue-intact':
+            group = 'new_intact'
+        else:
+            group = 'unpaired_corrupted'
         try:
             return process_image(path, reference, group, args.output, args.max_side)
         except (ValueError, OSError, cv2.error, RuntimeError) as error:
@@ -189,8 +166,6 @@ def main():
                 'source_hashes': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob('*.py')},
                 'images': records}
     (args.output / 'manifest.json').write_text(json.dumps(manifest, indent=2, allow_nan=False) + '\n')
-    if args.negative_controls:
-        negative_controls(args.negative_controls, args.output)
     write_report(args.output, summary, records)
     print(json.dumps(summary, indent=2))
     if summary['errors']:

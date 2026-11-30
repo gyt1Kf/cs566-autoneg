@@ -1,4 +1,3 @@
-"""Select a neutral reference from detected outlines or a freehand region."""
 import tkinter as tk
 from tkinter import ttk
 

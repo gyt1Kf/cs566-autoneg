@@ -2,6 +2,8 @@
 
 CS 566 project: automatic conversion of scanned color negative film into normal photos.
 
+[Project report](website/index.html)
+
 Pipeline:
 1. Conservative scan border trimming, with manual crop and rotation options
 2. Negative inversion + film base (orange mask) compensation, adapted from darktable's negadoctor
@@ -24,9 +26,9 @@ python main.py ../data/samples/negative/19930125-05-hk.png ../results/hk.png
 
 This saves the corrected image, a `_inverted.npy` file, a `_damage_mask.png`, and processing details in `_metadata.json`. Use `--diagnostics` to also save the image before restoration, and `--overwrite` to replace existing outputs.
 Input is read as linear by default, which is what `dng_to_png.py` outputs. For a normal sRGB scan (e.g. a JPEG from a scanner) add `--encoding srgb`.
-If the scan has unexposed film border, pass it with `--base-roi X Y W H` for a better film base estimate.
+A consistent orange film border is sampled automatically before cropping; ambiguous or clipped borders fall back to bright percentiles. `--base-roi X Y W H` overrides automatic film-base estimation.
 
-Color correction uses partial white balancing (`--balance-strength 0.5`) and restrained saturation (`--saturation 0.8`) by default. Both are adjustable; `--balance-strength 1 --saturation 1.2` reproduces the previous color settings.
+Color correction uses partial white balancing (`--balance-strength 0.5`) and restrained saturation (`--saturation 0.8`). The CLI and editor use print rendering by default: separate black level, exposure, contrast, and smooth highlight compression, with color statistics from the central 90% of the scan. It had the lowest mean color error and highest PSNR across 62 tested RAWs. Against fixed tone, 38 improved and 23 worsened in color error; one changed by less than 0.01. Use `--tone film` for fixed tone or `--tone standard` for the earlier rendering. Positive-preview correction keeps standard rendering.
 
 Uniform borders are trimmed automatically when a clear rectangular frame is found. Use `--no-preparation` to keep the full scan, `--crop X Y W H` for an explicit crop, and `--rotate 90` (also 180 or 270) for clockwise rotation. Cropping happens before rotation; ROIs and supplied damage masks use original-scan coordinates.
 
@@ -41,7 +43,7 @@ Individual steps:
 - `color_correction.py` - color/exposure correction on an inverted image
 - `restoration.py` - dust/scratch detection and inpainting
 - `evaluate_restoration.py` - synthetic-damage evaluation
-- `evaluate.py` - runs color correction on BlueNeg and reports PSNR, SSIM, CIEDE2000 and a/b error against the pseudo ground truth
+- `evaluate.py` - shared image alignment and scoring functions
 - `evaluate_color.py` - compares previous/revised color settings and exports a searchable gallery, PNGs, CSV scores, and a reproducibility manifest; see `results/README.md`
 
 Run tests from the repository root with `python -m unittest discover -s tests -v`.

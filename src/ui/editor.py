@@ -1,4 +1,3 @@
-"""Desktop film negative editor. Run with python src/gui.py."""
 import math
 import tkinter as tk
 from concurrent.futures import ThreadPoolExecutor
@@ -18,6 +17,7 @@ from negative_inversion import (
 from refinement import suggest_regions
 from restoration import restore_image
 from scan_preparation import prepare_scan
+from scan_analysis import estimate_film_base
 
 from .neutral_reference import RefineDialog
 
@@ -126,7 +126,7 @@ class Editor:
         def loaded(result):
             self.input = path
             self.original_scan = result[0]
-            self.film_base = tuple(np.percentile(result[0], 99.9, axis=(0, 1)))
+            self.film_base, self.film_base_source = estimate_film_base(result[0])
             self.name.config(text=path.name)
             self.show(result, "Prepare scan")
 
@@ -160,7 +160,7 @@ class Editor:
 
     @staticmethod
     def process(pixels):
-        # Sample the display copy only. All processing uses the full resolution array.
+
         stride = max(1, math.ceil(max(pixels.shape[:2]) / 2000))
         small = pixels[::stride, ::stride]
         if small.dtype != np.uint8:
@@ -245,7 +245,7 @@ class Editor:
         self.work("Inverting…", run, lambda result: self.show(result, "Color correction"))
 
     def correct(self):
-        self.work("Correcting color…", lambda: self.process(correct_color_exposure(self.pixels)),
+        self.work("Correcting color…", lambda: self.process(correct_color_exposure(self.pixels, tone="print")),
                   lambda result: self.show(result, "Remove scratches and dust?"))
 
     def restore(self):

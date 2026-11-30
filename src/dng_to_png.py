@@ -1,5 +1,3 @@
-"""Convert DNG scans to resized 16-bit PNGs without negative inversion."""
-
 import argparse
 from pathlib import Path
 
@@ -12,8 +10,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 def convert_dng(source: Path, destination: Path, max_side: int):
     with rawpy.imread(str(source)) as raw:
-        # Keep processing consistent across images.
-        # Preserve negative polarity; do not apply automatic brightness.
+
+
         rgb = raw.postprocess(
             output_bps=16,
             gamma=(1, 1),
@@ -37,7 +35,7 @@ def convert_dng(source: Path, destination: Path, max_side: int):
 
     destination.parent.mkdir(parents=True, exist_ok=True)
 
-    # rawpy returns RGB; OpenCV writes images in BGR channel order.
+
     bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
     if not cv2.imwrite(str(destination), bgr):
         raise RuntimeError(f"Could not save {destination}")

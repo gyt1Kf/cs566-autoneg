@@ -1,0 +1,150 @@
+{
+  "selected_at": "2026-11-30T08:01:03.734345+00:00",
+  "selection": "Twelve evenly spaced groups from sorted date/roll prefixes with available pseudo-ground truth; one image per group chosen by minimum SHA256 of 566:remote_path. No image scores used in selection. Prefixes may split a physical film roll across dates. Not an unseen dataset: related previews were used in previous development.",
+  "settings": {
+    "max_processing_side": 2000,
+    "max_scoring_side": 480,
+    "balance_strength": 0.5,
+    "saturation": 0.8,
+    "automatic_scan_preparation": true,
+    "automatic_restoration": true,
+    "alignment_seed": 566
+  },
+  "source_hashes": {
+    "dng_to_png.py": "6e299a6a1f5e62d3531dc913c10376f26e252ac2548e14ef1ac2dee07e7e5d84",
+    "refinement.py": "6b15de0a45afffd40686401b62789d72f4e6b3d237722348e1ccc4b4a16b230c",
+    "color_report.py": "1eab2939bdc87ae675f015bff248acefb36548705b391b7e3aa0e13d96aaf768",
+    "color_correction.py": "ae021dc8c0e1f586b527cba291c9fb9adba69a865d7300e10df6bdf650571df0",
+    "scan_preparation.py": "a01de30c3f4aeba5caa59e86ff90a01aab4aed66a080b244f7f3a095579af7da",
+    "region_detection.py": "ce20ab9269ce35f1b47b8289d7f6f590bca8a3d4f80f1253b1dd9dba1e1bd1bb",
+    "evaluate_color.py": "606af77d450b4d13ab20b9cdfc4dc7319d61df78ae9c5a83c3bff13ca20f5209",
+    "evaluate.py": "a7c1b3d98e3a948224120ff88b8eda6e083cede8ed9e5dae14a05fbaf28b86c2",
+    "negative_inversion.py": "6319bd623af0d8fbe8f82d0c364321fcbd1a924e82b34d5bf7b45fa7190b5b94",
+    "main.py": "040b7d906ed2430e2bd4a764241810d60ff8c1552a51572c0206f37d1d721609",
+    "gui.py": "7b587e6c262f39a13fbd2533ca3ebeab234f2d9a7e08896da3df9861a089970c",
+    "evaluate_restoration.py": "7f51f708ffb9b012f813c3075258d9e47060f4de069da0ad2edc736e4d986b84",
+    "restoration.py": "8d82b3d6d911eea63dd232f7121e430e65354b4c58f1454f7ae4f4d5b4930ad5"
+  },
+  "images": [
+    {
+      "name": "19941218B-26-tokyo",
+      "roll": "19941218B",
+      "remote_path": "negative-16bit/blue-corrupted/19941218B-26-tokyo.dng",
+      "bytes": 553787524,
+      "sha256": "5c5a242064d9d7c1f046128e4f09cf14e8dcd6e7a59ea26338340aa2a928d856",
+      "url": "https://huggingface.co/datasets/ttgroup/blueneg-release/resolve/main/negative-16bit/blue-corrupted/19941218B-26-tokyo.dng",
+      "reference": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/pseudogt-8bit/blue-corrupted/19941218B-26-tokyo.pseudogt.png",
+      "preview": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/negative-preview-8bit/blue-corrupted/19941218B-26-tokyo.preview.png"
+    },
+    {
+      "name": "19941219C-37-tokyo",
+      "roll": "19941219C",
+      "remote_path": "negative-16bit/blue-corrupted/19941219C-37-tokyo.dng",
+      "bytes": 556359184,
+      "sha256": "78493d0232e163df0b6199221d3a848ae6f5b8aacf1f726adafd6f9739a09602",
+      "url": "https://huggingface.co/datasets/ttgroup/blueneg-release/resolve/main/negative-16bit/blue-corrupted/19941219C-37-tokyo.dng",
+      "reference": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/pseudogt-8bit/blue-corrupted/19941219C-37-tokyo.pseudogt.png",
+      "preview": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/negative-preview-8bit/blue-corrupted/19941219C-37-tokyo.preview.png"
+    },
+    {
+      "name": "19960806A-09-new-orleans-siggraph96",
+      "roll": "19960806A",
+      "remote_path": "negative-16bit/blue-corrupted/19960806A-09-new-orleans-siggraph96.dng",
+      "bytes": 560258474,
+      "sha256": "660a70ecd8c1c425831ea3518a4fb01cbb9e7e14b42aa3ee271a8e120da54020",
+      "url": "https://huggingface.co/datasets/ttgroup/blueneg-release/resolve/main/negative-16bit/blue-corrupted/19960806A-09-new-orleans-siggraph96.dng",
+      "reference": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/pseudogt-8bit/blue-corrupted/19960806A-09-new-orleans-siggraph96.pseudogt.png",
+      "preview": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/negative-preview-8bit/blue-corrupted/19960806A-09-new-orleans-siggraph96.preview.png"
+    },
+    {
+      "name": "19960812C-02-grand-canyon",
+      "roll": "19960812C",
+      "remote_path": "negative-16bit/blue-corrupted/19960812C-02-grand-canyon.dng",
+      "bytes": 558291686,
+      "sha256": "505f3b0364a504bbf0298e1f06aac1398aa260236939eccf841af2b665c42c50",
+      "url": "https://huggingface.co/datasets/ttgroup/blueneg-release/resolve/main/negative-16bit/blue-corrupted/19960812C-02-grand-canyon.dng",
+      "reference": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/pseudogt-8bit/blue-corrupted/19960812C-02-grand-canyon.pseudogt.png",
+      "preview": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/negative-preview-8bit/blue-corrupted/19960812C-02-grand-canyon.preview.png"
+    },
+    {
+      "name": "19960814E-37-san-francisco",
+      "roll": "19960814E",
+      "remote_path": "negative-16bit/blue-corrupted/19960814E-37-san-francisco.dng",
+      "bytes": 559603542,
+      "sha256": "c77925f4a1a9737e3dfe95790868c29d708265715fdde66bd4bd38a80439c8a9",
+      "url": "https://huggingface.co/datasets/ttgroup/blueneg-release/resolve/main/negative-16bit/blue-corrupted/19960814E-37-san-francisco.dng",
+      "reference": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/pseudogt-8bit/blue-corrupted/19960814E-37-san-francisco.pseudogt.png",
+      "preview": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/negative-preview-8bit/blue-corrupted/19960814E-37-san-francisco.preview.png"
+    },
+    {
+      "name": "19960815F-30-golden-gate",
+      "roll": "19960815F",
+      "remote_path": "negative-16bit/blue-corrupted/19960815F-30-golden-gate.dng",
+      "bytes": 555675594,
+      "sha256": "b58c9b0df12e211b641a9c47afdb969e9d19ac3a75217a27d9d0e8266192fc61",
+      "url": "https://huggingface.co/datasets/ttgroup/blueneg-release/resolve/main/negative-16bit/blue-corrupted/19960815F-30-golden-gate.dng",
+      "reference": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/pseudogt-8bit/blue-corrupted/19960815F-30-golden-gate.pseudogt.png",
+      "preview": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/negative-preview-8bit/blue-corrupted/19960815F-30-golden-gate.preview.png"
+    },
+    {
+      "name": "19960816H-05-stanford",
+      "roll": "19960816H",
+      "remote_path": "negative-16bit/blue-corrupted/19960816H-05-stanford.dng",
+      "bytes": 554422294,
+      "sha256": "dd5a1d04d03728fdc01f3c8c57a25c86ebebbe85f817456ad935b934f9e3c3a3",
+      "url": "https://huggingface.co/datasets/ttgroup/blueneg-release/resolve/main/negative-16bit/blue-corrupted/19960816H-05-stanford.dng",
+      "reference": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/pseudogt-8bit/blue-corrupted/19960816H-05-stanford.pseudogt.png",
+      "preview": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/negative-preview-8bit/blue-corrupted/19960816H-05-stanford.preview.png"
+    },
+    {
+      "name": "19960818H-31-san-francisco",
+      "roll": "19960818H",
+      "remote_path": "negative-16bit/blue-corrupted/19960818H-31-san-francisco.dng",
+      "bytes": 557666458,
+      "sha256": "390ea9707ee34b2d2e3a6750a6d2111e7ed67f7f86ff5b75e2cd4fb6a6b6e9b8",
+      "url": "https://huggingface.co/datasets/ttgroup/blueneg-release/resolve/main/negative-16bit/blue-corrupted/19960818H-31-san-francisco.dng",
+      "reference": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/pseudogt-8bit/blue-corrupted/19960818H-31-san-francisco.pseudogt.png",
+      "preview": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/negative-preview-8bit/blue-corrupted/19960818H-31-san-francisco.preview.png"
+    },
+    {
+      "name": "19960820I-15-yokohama",
+      "roll": "19960820I",
+      "remote_path": "negative-16bit/blue-corrupted/19960820I-15-yokohama.dng",
+      "bytes": 556979864,
+      "sha256": "5e56e12c7726426592084104b9fb82fe76e927e66e5fb8c2ad22aeddac6d1650",
+      "url": "https://huggingface.co/datasets/ttgroup/blueneg-release/resolve/main/negative-16bit/blue-corrupted/19960820I-15-yokohama.dng",
+      "reference": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/pseudogt-8bit/blue-corrupted/19960820I-15-yokohama.pseudogt.png",
+      "preview": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/negative-preview-8bit/blue-corrupted/19960820I-15-yokohama.preview.png"
+    },
+    {
+      "name": "19970617A-01-st-etienne",
+      "roll": "19970617A",
+      "remote_path": "negative-16bit/blue-corrupted/19970617A-01-st-etienne.dng",
+      "bytes": 559603458,
+      "sha256": "35234d0394d404cf934f578c242c5a75fb415c47f0b22489c85e8fbf8a3d4ae1",
+      "url": "https://huggingface.co/datasets/ttgroup/blueneg-release/resolve/main/negative-16bit/blue-corrupted/19970617A-01-st-etienne.dng",
+      "reference": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/pseudogt-8bit/blue-corrupted/19970617A-01-st-etienne.pseudogt.png",
+      "preview": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/negative-preview-8bit/blue-corrupted/19970617A-01-st-etienne.preview.png"
+    },
+    {
+      "name": "19970620B-37-triomphe",
+      "roll": "19970620B",
+      "remote_path": "negative-16bit/blue-corrupted/19970620B-37-triomphe.dng",
+      "bytes": 555723224,
+      "sha256": "560b2b26015d9fcb30f893bf0542a4b9335955339e73a52f76a34aad058a30ab",
+      "url": "https://huggingface.co/datasets/ttgroup/blueneg-release/resolve/main/negative-16bit/blue-corrupted/19970620B-37-triomphe.dng",
+      "reference": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/pseudogt-8bit/blue-corrupted/19970620B-37-triomphe.pseudogt.png",
+      "preview": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/negative-preview-8bit/blue-corrupted/19970620B-37-triomphe.preview.png"
+    },
+    {
+      "name": "199910-16-hk-maipo",
+      "roll": "199910",
+      "remote_path": "negative-16bit/blue-corrupted/199910-16-hk-maipo.dng",
+      "bytes": 554422170,
+      "sha256": "b2852144c2d4f19439a5fe21eb3abcda5143a9736e47fac1e6ca62f67c4814b9",
+      "url": "https://huggingface.co/datasets/ttgroup/blueneg-release/resolve/main/negative-16bit/blue-corrupted/199910-16-hk-maipo.dng",
+      "reference": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/pseudogt-8bit/blue-corrupted/199910-16-hk-maipo.pseudogt.png",
+      "preview": "/Users/marcowang/Documents/GitHub/cs566-autoneg/data/blueneg/negative-preview-8bit/blue-corrupted/199910-16-hk-maipo.preview.png"
+    }
+  ]
+}

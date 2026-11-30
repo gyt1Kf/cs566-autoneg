@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoNeg — CS 566 Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>AutoNeg: Automatic Conversion of Color Negative Film</h1>
+    <p>Marco Wang, Zijun Zhao, Annabelle Kim<br>CS 566: Introduction to Computer Vision</p>
+    <p>
+      <a href="downloads/proposal.docx">Proposal</a> |
+      <a href="downloads/midterm-report.docx">Mid-term report</a> |
+      <a href="downloads/autoneg-source.zip">Source code</a> |
+      <a href="downloads/autoneg-runnable.zip">Executable code</a> |
+      <a href="https://github.com/gyt1Kf/cs566-autoneg">GitHub</a>
+    </p>
+  </header>
+
+  <main>
+    <h2>Project Summary</h2><p>AutoNeg turns scanned color negatives into digital photos. It estimates the film base, inverts the scan, and adjusts color and tone. It can also remove dust and scratches. We built a command-line tool and a desktop editor for these steps. Users can choose a bare-film sample or a neutral patch if the default settings give a poor result.</p><p>We tested color correction on 491 positive previews and full conversion on 62 RAW scans. Color error fell on 243 of the 247 previews with reference images. For RAW scans, the print tone curve gave the best average color error and PSNR of the AutoNeg methods we tested.</p>
+    <p>On the 22 RAW scans with matching negadoctor results, AutoNeg achieved slightly lower average color error than calibrated negadoctor. Negadoctor scored higher on PSNR and SSIM, so neither method led on every measure. AutoNeg reached these results with the same default settings across scans, giving users a useful starting point without tuning each photo by hand.</p>
+
+    <figure>
+      <div class="image-pair">
+        <a href="assets/negative.jpg"><img src="assets/negative.jpg" alt="Original negative scan of Hong Kong"></a>
+        <a href="assets/final.jpg"><img src="assets/final.jpg" alt="Hong Kong scan after the AutoNeg pipeline"></a>
+      </div>
+      <figcaption>Example input negative (left) and final AutoNeg output with print rendering (right). The linear input is converted to sRGB for display. Image: 19930125-05-hk.</figcaption>
+    </figure>
+
+    <h2>1. Problem and Motivation</h2><p>Color negative film stores reversed tones behind an orange dye mask. Its color layers respond to light in different ways. A simple inversion leaves a color cast. To get a positive image, we must account for the film base, invert the scan, and adjust color and exposure. Dust and scratches need a separate repair step.</p>
+<p>We built AutoNeg to run these steps in single pipeline. It uses values from the scan to set film density, white balance, and exposure. Users can keep these defaults or adjust them by hand.</p>
+<p>Digital copies makes old photos easier to view, share, and keep. Editing each frame takes time, since scans can differ in color and exposure. We wanted to reduce this work.</p>
+<p>We designed the tool for people who have scanned negatives but little photo-editing experience. It has small set of controls and defaults that work without user input. Users can change the settings when a scan needs more work.</p>
+<p>Tools such as negadoctor can produce good results. We focused on joining the steps in one tool and choosing settings from the scan. To test those choices, we compared AutoNeg with simple inversion, older AutoNeg settings, and negadoctor.</p>
+
+    <h2>2. Approach and Implementation</h2><p>We based our inversion and film-base correction on negadoctor. We added scan preparation, color and tone correction, and dust and scratch removal. The code uses image statistics and shape-based filters. It needs no trained model. Section 3 shows the tests we used to choose the final settings.</p><p>We also tested faces and objects with known colors as guides for color correction. We left these methods out of the final pipeline. The final method uses image statistics. Users can also select a neutral patch as a color reference.</p>
+
+    <h3>2.1 Scan preparation</h3>
+    <p><code>scan_preparation.py</code> trims a border when it finds a clear rectangular frame. It leaves the scan unchanged when the border is unclear. Users can crop by hand and rotate in steps of 90 degrees. The code samples the film base before cropping. It applies the same crop and rotation to any supplied damage mask. It does not correct small tilt angles or perspective.</p>
+    <h3>2.2 Negative inversion and film-base compensation</h3><p><code>negative_inversion.py</code> converts the negative to a positive image. We based it on darktable’s negadoctor. It uses four steps:</p><ol><li data-source="midterm" data-paragraph="21">Convert the input to linear RGB if it is sRGB-encoded, so the inversion operates on linear intensity values.</li>
+<li>Estimate the film-base RGB values from a user-selected unexposed region or a detected film border. If automatic border detection fails, use the 99.9th percentile of each channel.</li>
+<li data-source="midterm" data-paragraph="23">Estimate the density range and exposure offset using the 0.1st and 99.9th percentiles of the photograph region, reducing the sensitivity to extreme pixel values.</li>
+<li>Convert the compensated negative to a positive image using logarithmic density and a neutral printing model.</li></ol><p>For each channel, we compute optical density as D_c = log₁₀(B_c / max(I_c, ε)). B_c is the film-base estimate. I_c is the linear intensity in the scan. The small value ε prevents the logarithm of zero.</p>
+<p>We compute the positive value as P_c = 1 − 10^min(−D_c / Dmax + offset, 0). Dmax sets the density range. The offset sets exposure in log space. Users can save a floating-point <code>.npy</code> file for further processing or an sRGB <code>.png</code> preview.</p>
+<p>Without bare film in the scan, the percentile estimate may give the wrong film base. The inverted image can also retain a color cast. The next step adjusts its color and tone.</p>
+
+    <h3>2.3 Color and exposure correction</h3>
+    <p><code>color_correction.py</code> uses four steps for an inverted negative:</p>
+    <ol>
+      <li>Stretch each channel using its 0.5th and 99.5th percentiles.</li>
+      <li>Apply partial gray-world balance with strength 0.5 to reduce differences between channel means.</li>
+      <li>Apply print rendering with a black offset of 0.04, a contrast exponent of 3, and exposure estimated from the 99.5th percentile of luminance. Exposure is limited to 0.85–1.15. An exponential curve compresses highlights above 0.8.</li>
+      <li>Encode the result as sRGB and scale Lab chroma by 0.8.</li>
+    </ol>
+    <p>We take channel and exposure measurements from the central 90% of the image. This limits the effect of scan borders. The code keeps floating-point values outside 0–1 until it applies the tone curve. This avoids clipping between steps. Section 3.5 compares this curve with fixed tone and a more conservative print curve.</p>
+    <p>For positive previews, we keep the same balance strength and saturation scale but use the earlier exposure method. It adjusts gamma when median luminance falls outside 0.18–0.5. The preview tests in Section 3.1 compare these settings with full gray-world balance and 1.2× saturation. Users can choose fixed tone for negative scans with <code>--tone film</code>.</p>
+
+    <h3>2.4 Dust and scratch removal</h3>
+    <p><code>restoration.py</code> uses morphological filters and local contrast to find light and dark marks. It checks each mark’s shape for small spots or thin scratches. OpenCV’s Telea inpainting fills the marked pixels. Pixels outside the mask stay unchanged. The code skips repair if its mask covers more than 2% of the image.</p>
+    <h3>2.5 User interface</h3>
+    <p>The editor lets users open a scan, choose its encoding, crop, rotate, invert, adjust color, repair damage, and export a PNG. Users can select bare film before inversion or a gray or white patch after color correction. The command line also accepts balance strength, saturation, and damage masks. A separate helper decodes RAW DNG files.</p>
+
+    <h2>3. Results</h2><p><a href="results/index.html">491-image gallery and score table</a> | <a href="results/restoration-trials.html">All repair trials</a>. Section 3.5 gives the final results on 62 RAW scans. The earlier tests show how the method changed.</p>
+    <h3>3.1 Color correction on BlueNeg</h3>
+    <p>We processed 491 positive previews: 297 blue-corrupted and 194 blue-intact. Of these, 247 have reference images from scanned prints. These references are approximate. We split the pairs by film roll into 96 development images and 151 evaluation images. We checked the other 244 outputs by viewing them and checking that they processed. This test covers color correction alone.</p>
+    <p>We align both outputs to the same reference and score the same shared area. The reference has a maximum side length of 480 pixels. All frames passed alignment. The table shows scores for the 151 evaluation pairs.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>Color correction results on the evaluation split.</caption>
+        <thead><tr><th scope="col">Metric</th><th scope="col">Previous settings</th><th scope="col">Revised settings</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">CIEDE2000 (lower is better)</th><td>13.69</td><td>11.12</td></tr>
+          <tr><th scope="row">PSNR (higher is better)</th><td>19.49 dB</td><td>20.64 dB</td></tr>
+          <tr><th scope="row">SSIM (higher is better)</th><td>0.758</td><td>0.793</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Color error fell for 148 of the 151 evaluation pairs and rose for 3. Across all 247 pairs, it fell for 243 and rose for 4. Mean CIEDE2000 fell from 13.58 to 11.02. The examples shows the median gain, largest gain, and largest loss across all pairs. Click an image to view it at full size.</p>
+    <figure>
+      <a href="assets/color-median-improvement.jpg"><img src="assets/color-median-improvement.jpg" loading="lazy" alt="White Chapel color correction comparison"></a>
+      <figcaption>Median improvement: White Chapel (evaluation split). CIEDE2000 decreased from 13.31 to 11.02.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/color-largest-improvement.jpg"><img src="assets/color-largest-improvement.jpg" loading="lazy" alt="Stanford color correction comparison"></a>
+      <figcaption>Largest improvement: Stanford (evaluation split). CIEDE2000 decreased from 22.83 to 14.96.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/color-largest-regression.jpg"><img src="assets/color-largest-regression.jpg" loading="lazy" alt="Las Vegas color correction regression"></a>
+      <figcaption>Largest regression: Las Vegas (development split). CIEDE2000 increased from 10.79 to 12.87.</figcaption>
+    </figure>
+    <p>
+      Measurements: <a href="data/color-metrics.csv">per-image results (CSV)</a>,
+      <a href="data/color-summary.json">summary</a>, and
+      <a href="data/color-split.json">film-roll split</a>.
+    </p>
+
+    <h3>3.1.1 Detailed color results</h3><p><a href="results/index.html">View all 491 images and scores</a>. The gallery includes each paired image, each case that became worse, and each input without a reference.</p><div class="table-scroll"><table><thead><tr><th scope="col">Split</th><th scope="col">Pairs</th><th scope="col">Mean ΔE00 before</th><th scope="col">Mean ΔE00 after</th><th scope="col">Median change</th><th scope="col">Improved / worse</th></tr></thead><tbody><tr><td>Development</td><td>96</td><td>13.398</td><td>10.865</td><td>-2.292</td><td>95 / 1</td></tr><tr><td>Evaluation</td><td>151</td><td>13.694</td><td>11.120</td><td>-2.289</td><td>148 / 3</td></tr><tr><td>All</td><td>247</td><td>13.579</td><td>11.021</td><td>-2.289</td><td>243 / 4</td></tr></tbody></table></div><p>We kept frames from the same roll in the same group. However, we had seen these images during earlier work, so the evaluation scores do not measure performance on entirely new data. The added blue-intact previews have no matching references. We checked those outputs by eye.</p><figure><a href="assets/color-distribution.png"><img src="assets/color-distribution.png" loading="lazy" alt="Scatter plot and distribution of CIEDE2000 changes for 247 paired previews"></a><figcaption>Each point is one paired image. Points below the diagonal improved. The histogram shows all per-image changes, including the four regressions.</figcaption></figure><p>PSNR rose for 235 of 247 pairs. SSIM rose for 245. Median CIEDE2000 fell from 12.93 to 10.54. The median change per pair was -2.29. The 10th and 90th percentiles of change were -5.08 and -0.64. Each metric gives a different count of gains.</p><p>We also counted pixels with at least one channel ≤1 or ≥254. On the 151 evaluation pairs, the mean share fell from 21.76% to 7.50%. We used full outputs before alignment for this check. The drop suggests less clipping. It does not prove that color or exposure improved.</p><h3>All four color-error regressions</h3><div class="table-scroll"><table><thead><tr><th scope="col">Image</th><th scope="col">Split</th><th scope="col">Before ΔE00</th><th scope="col">After ΔE00</th><th scope="col">Change</th></tr></thead><tbody><tr><td><a href="results/development-2.html#19960813E-29-las-vegas">19960813E-29-las-vegas</a></td><td>development</td><td>10.787</td><td>12.871</td><td>+2.085</td></tr><tr><td><a href="results/evaluation-2.html#19960814F-11-san-francisco">19960814F-11-san-francisco</a></td><td>evaluation</td><td>9.114</td><td>9.174</td><td>+0.060</td></tr><tr><td><a href="results/evaluation-4.html#19960818H-34-san-francisco">19960818H-34-san-francisco</a></td><td>evaluation</td><td>9.836</td><td>10.794</td><td>+0.958</td></tr><tr><td><a href="results/evaluation-5.html#19960820J-09-yokohama">19960820J-09-yokohama</a></td><td>evaluation</td><td>10.057</td><td>10.818</td><td>+0.761</td></tr></tbody></table></div><figure><a href="results/images/blue-corrupted__19960813E-29-las-vegas.jpg"><img src="results/images/blue-corrupted__19960813E-29-las-vegas.jpg" loading="lazy" alt="Color regression for 19960813E-29-las-vegas"></a><figcaption>19960813E-29-las-vegas: previous correction, revised correction, approximate reference. ΔE00 change +2.085.</figcaption></figure><figure><a href="results/images/blue-corrupted__19960814F-11-san-francisco.jpg"><img src="results/images/blue-corrupted__19960814F-11-san-francisco.jpg" loading="lazy" alt="Color regression for 19960814F-11-san-francisco"></a><figcaption>19960814F-11-san-francisco: previous correction, revised correction, approximate reference. ΔE00 change +0.060.</figcaption></figure><figure><a href="results/images/blue-corrupted__19960818H-34-san-francisco.jpg"><img src="results/images/blue-corrupted__19960818H-34-san-francisco.jpg" loading="lazy" alt="Color regression for 19960818H-34-san-francisco"></a><figcaption>19960818H-34-san-francisco: previous correction, revised correction, approximate reference. ΔE00 change +0.958.</figcaption></figure><figure><a href="results/images/blue-corrupted__19960820J-09-yokohama.jpg"><img src="results/images/blue-corrupted__19960820J-09-yokohama.jpg" loading="lazy" alt="Color regression for 19960820J-09-yokohama"></a><figcaption>19960820J-09-yokohama: previous correction, revised correction, approximate reference. ΔE00 change +0.761.</figcaption></figure><p>The new settings did not help every image. Color error rose by 0.060 for San Francisco and by 2.085 for Las Vegas. We did not run significance tests on these changes.</p><h3>3.2 Earlier four-scan comparison with darktable</h3>
+    <p>We ran darktable 5.6.2 on four original negatives. We tested negadoctor’s defaults, calibrated negadoctor, and the AutoNeg version from that stage. Our calibration code uses the scan and negadoctor’s picker formulas to set film parameters. It samples density and white point from the central 90% to limit the effect of borders. It does not use the reference image to choose settings.</p>
+    <p>Darktable uses linear Rec.709 input, linear Rec.2020 working space, and 16-bit sRGB output. We turned off automatic tone mapping. Neither method used scan preparation or dust removal in this test. The calibration code chose negadoctor’s settings; an expert did not tune them.</p>
+    <figure>
+      <a href="assets/19930125-05-hk-comparison.jpg"><img src="assets/19930125-05-hk-comparison.jpg" loading="lazy" alt="Hong Kong: darktable defaults, calibrated darktable, and AutoNeg"></a>
+      <figcaption>Hong Kong. Left to right: darktable defaults, calibrated darktable, and AutoNeg.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/19941217A-13-tokyo-comparison.jpg"><img src="assets/19941217A-13-tokyo-comparison.jpg" loading="lazy" alt="Tokyo: darktable defaults, calibrated darktable, and AutoNeg"></a>
+      <figcaption>Tokyo. The same three methods are shown in the same order.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/19941220D-18-kamakura-comparison.jpg"><img src="assets/19941220D-18-kamakura-comparison.jpg" loading="lazy" alt="Kamakura: darktable defaults, calibrated darktable, and AutoNeg"></a>
+      <figcaption>Kamakura Buddha. Calibrating darktable substantially changes its output.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/19960815F-37-golden-gate-comparison.jpg"><img src="assets/19960815F-37-golden-gate-comparison.jpg" loading="lazy" alt="Golden Gate: darktable defaults, calibrated darktable, and AutoNeg"></a>
+      <figcaption>Golden Gate. Color casts remain in both calibrated darktable and AutoNeg.</figcaption>
+    </figure>
+    <p>Calibrated darktable keeps more highlight detail and reduces some of AutoNeg’s yellow cast in these examples. Negadoctor’s defaults alone do not show its full range of results. Four scans are too few to rank the tools as a whole. Section 3.5 gives the final RAW results.</p>
+    <p>The linear-profile round trip left all input pixels unchanged. We also repeated the eight darktable exports and got the same pixels each time. See the <a href="data/darktable-manifest.json">settings and commands</a> and <a href="data/darktable-validation.json">check results</a>.</p>
+
+    <h3>3.3 Dust and scratch removal</h3>
+    <p>We added light and dark spots and scratches to four reference previews. We used three fixed random seeds per image, giving 12 trials. We then compared each repaired image with the source before we added damage.</p>
+    <figure>
+      <div class="image-row">
+        <div><img src="assets/dust-crop-reference.png" loading="lazy" alt="Reference crop"><span>Reference</span></div>
+        <div><img src="assets/dust-crop-damaged.png" loading="lazy" alt="Crop with injected damage"><span>Injected damage</span></div>
+        <div><img src="assets/dust-crop-repaired.png" loading="lazy" alt="Crop after automatic repair"><span>Automatic repair</span></div>
+        <div><img src="assets/dust-crop-mask.png" loading="lazy" alt="Detected damage mask"><span>Detected mask</span></div>
+      </div>
+      <figcaption>Detail from one synthetic-damage trial. Most of the injected scratches in this crop are removed.</figcaption>
+    </figure>
+    <table>
+      <caption>Mean results across 12 synthetic-damage trials.</caption>
+      <thead><tr><th scope="col">Measurement</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">PSNR before repair</th><td>32.73 dB</td></tr>
+        <tr><th scope="row">PSNR after repair</th><td>49.30 dB</td></tr>
+        <tr><th scope="row">Mask precision</th><td>43.0%</td></tr>
+        <tr><th scope="row">Mask recall</th><td>76.8%</td></tr>
+      </tbody>
+    </table>
+    <p>We expand the repair mask with dilation, which also marks some clean pixels for repair. This lowers precision. Faint or colored scratches can escape detection, while small details in the photo can be mistaken for damage. Since we added the damage for these tests, the results only show how the method handles those added marks. Testing real damage would require scans paired with expert repairs. The <a href="data/restoration.json">trial data</a> lists the scores for each test.</p>
+
+    <h3>3.3.1 Restoration results by image</h3><div class="table-scroll"><table><thead><tr><th scope="col">Image (3 trials)</th><th scope="col">Damaged PSNR</th><th scope="col">Automatic PSNR</th><th scope="col">Known-mask PSNR</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead><tbody><tr><td>19930125-05-hk</td><td>32.40</td><td>49.84</td><td>57.76</td><td>43.7%</td><td>87.8%</td></tr><tr><td>19941217A-13-tokyo</td><td>32.73</td><td>53.81</td><td>62.85</td><td>43.2%</td><td>73.2%</td></tr><tr><td>19941220D-18-kamakura</td><td>32.80</td><td>43.75</td><td>57.79</td><td>41.5%</td><td>52.8%</td></tr><tr><td>19960815F-37-golden-gate</td><td>33.00</td><td>49.80</td><td>58.93</td><td>43.7%</td><td>93.3%</td></tr></tbody></table></div><p>We also supplied the exact mask of the damage we added. With this mask, we could test the repair step without errors from detection. We report the mean score from seeds 566, 567, and 568 for each image.</p><figure><a href="assets/restoration-19930125-05-hk.jpg"><img src="assets/restoration-19930125-05-hk.jpg" loading="lazy" alt="Synthetic restoration comparison for 19930125-05-hk"></a><figcaption>19930125-05-hk, seed 566. PSNR 31.65 to 46.78 dB; mask recall 92.2%.</figcaption></figure><figure><a href="assets/restoration-19941217A-13-tokyo.jpg"><img src="assets/restoration-19941217A-13-tokyo.jpg" loading="lazy" alt="Synthetic restoration comparison for 19941217A-13-tokyo"></a><figcaption>19941217A-13-tokyo, seed 566. PSNR 33.27 to 49.42 dB; mask recall 73.1%.</figcaption></figure><figure><a href="assets/restoration-19941220D-18-kamakura.jpg"><img src="assets/restoration-19941220D-18-kamakura.jpg" loading="lazy" alt="Synthetic restoration comparison for 19941220D-18-kamakura"></a><figcaption>19941220D-18-kamakura, seed 566. PSNR 33.61 to 38.16 dB; mask recall 27.0%.</figcaption></figure><figure><a href="assets/restoration-19960815F-37-golden-gate.jpg"><img src="assets/restoration-19960815F-37-golden-gate.jpg" loading="lazy" alt="Synthetic restoration comparison for 19960815F-37-golden-gate"></a><figcaption>19960815F-37-golden-gate, seed 566. PSNR 32.37 to 51.67 dB; mask recall 95.9%.</figcaption></figure><p>We ran the same repair code on the previews before adding damage. It changed a mean of 0.00181% of pixels. Some of those edits may have addressed existing defects; we do not have clean originals to check them against. Whole-image PSNR includes the many pixels that repair leaves unchanged, so we also report error within the damaged regions and mask recall. See the <a href="results/restoration-trials.html">12 trial results</a> and <a href="data/restoration.json">full measurements</a>.</p><h3>3.4 Initial full-pipeline evaluation on twelve RAW negatives</h3><p>These RAW tests used the version before the film-tone changes. <a href="final-results/index.html">The final test uses 62 RAWs</a>.</p>
+<p>We chose twelve BlueNeg DNGs before running the tests, then downloaded the files (6.68 GB) and checked their checksums. All twelve processed and aligned. Each of the seven methods used the same alignment and overlap mask. We decoded the scans to 16-bit images and resized the long edge to 2,000 pixels. We also checked repair on 36 crops at native resolution.</p>
+<div class="table-scroll"><table><thead><tr><th>Method</th><th>Mean CIEDE2000 ↓</th><th>PSNR ↑</th><th>SSIM ↑</th></tr></thead><tbody>
+<tr><td>Simple inversion</td><td>28.90</td><td>8.58</td><td>0.515</td></tr>
+<tr><td>AutoNeg inversion only</td><td>22.73</td><td>13.42</td><td>0.687</td></tr>
+<tr><td>Full AutoNeg pipeline</td><td>16.44</td><td>16.15</td><td>0.703</td></tr>
+<tr><td>Calibrated darktable</td><td>13.81</td><td>19.06</td><td>0.757</td></tr>
+</tbody></table></div>
+<p>The color settings at this stage beat the earlier settings on all twelve RAWs. Full AutoNeg had less color error than simple inversion on all twelve. It beat calibrated darktable on only four. On the New Orleans interior, color correction made the result worse than inversion alone. Tests on positive previews had not shown this tone and color problem. We had used this dataset before, and its references are approximate.</p>
+<p><a href="raw-results/index.html">All twelve RAW comparisons, per-image scores, processing stages, native crops, and reproduction files</a>.</p>
+<figure><a href="raw-results/comparisons/19960806A-09-new-orleans-siggraph96.jpg"><img loading="lazy" src="raw-results/comparisons/19960806A-09-new-orleans-siggraph96.jpg" alt="New Orleans RAW comparison showing an AutoNeg failure"></a><figcaption>New Orleans interior: simple inversion, full AutoNeg, calibrated darktable, approximate reference. AutoNeg makes the dark parts of this scene too bright.</figcaption></figure>
+<h3 id="final-results">3.5 Final selection: print rendering</h3>
+<p>We tested fixed tone, print rendering, and a milder print curve (the conservative version) on 62 RAWs. We chose print rendering for its lower mean color error and higher PSNR. It also led on these two means in the last eight RAWs. We tested those eight after fixing the milder curve. The CLI and editor use print rendering by default.</p>
+<div class="table-scroll"><table><thead><tr><th>Method</th><th>Mean ΔE00 ↓</th><th>PSNR ↑</th><th>SSIM ↑</th></tr></thead><tbody><tr><td>Fixed film tone</td><td>12.622</td><td>18.670</td><td>0.7177</td></tr><tr><td>Print rendering (selected)</td><td>12.325</td><td>18.975</td><td>0.7274</td></tr><tr><td>Conservative experiment</td><td>12.371</td><td>18.970</td><td>0.7281</td></tr></tbody></table></div>
+<p>Print rendering lowers color error on 38 images and raises it on 23, compared with fixed tone. One image changes by less than 0.01. The milder curve makes fewer images worse and has higher SSIM. Its mean color error and PSNR are worse. We chose the better mean scores, though the choice does not help every image.</p>
+<p>On the last eight RAWs, mean color error fell from 14.072 to 13.534. PSNR rose from 17.318 to 17.847, and SSIM rose from 0.6796 to 0.6952. Five images improved and three became worse. These scans also come from BlueNeg. We still need to test the method on other datasets.</p>
+<figure><a href="final-results/comparisons/19960820J-18-yokohama.jpg"><img src="final-results/comparisons/19960820J-18-yokohama.jpg" loading="lazy" alt="Yokohama: fixed tone, final print rendering, conservative experiment, approximate reference"></a><figcaption>Yokohama: one of the stronger improvements. All failures are included in the detailed report.</figcaption></figure>
+<h3>3.5.1 Comparison with calibrated negadoctor</h3>
+<div class="table-scroll"><table><thead><tr><th>Method</th><th>Mean ΔE00 ↓</th><th>PSNR ↑</th><th>SSIM ↑</th></tr></thead><tbody><tr><td>Fixed film tone</td><td>12.831</td><td>18.868</td><td>0.7225</td></tr><tr><td>Print rendering (selected)</td><td>12.693</td><td>18.992</td><td>0.7294</td></tr><tr><td>Conservative experiment</td><td>12.690</td><td>19.068</td><td>0.7311</td></tr><tr><td>Calibrated negadoctor</td><td>12.923</td><td>19.505</td><td>0.7563</td></tr></tbody></table></div>
+<p>We have matched darktable exports for 22 RAWs. AutoNeg has a small lead in mean color error on this set. Calibrated negadoctor has higher PSNR and SSIM. Thus, neither tool leads on all three metrics. Our goal is to reduce the need for hand tuning. The calibration code chose negadoctor’s settings from each scan, with no expert edits.</p>
+<figure><a href="final-results/darktable/19970619B-08-notre-dame.jpg"><img src="final-results/darktable/19970619B-08-notre-dame.jpg" loading="lazy" alt="Final AutoNeg, calibrated negadoctor, and reference for Notre Dame"></a><figcaption>Notre Dame remains difficult: print rendering improves on fixed tone, but calibrated negadoctor has lower color error.</figcaption></figure>
+<p><a href="final-results/index.html">All 62 comparisons, the eight-image check, per-image metrics, method details, and reproducible code</a>.</p>
+<h3>3.6 Film-base estimation</h3>
+<p>Before cropping, AutoNeg looks for an even orange film border. It can look inside a white or black scanner margin. If the border is unclear or clipped, it uses the percentile estimate. A user-selected sample takes priority. All 54 real scans in this test used the fallback, so their outputs stayed the same. We also tested twelve cases with known film bases and scanner margins. The code found the known base in each case and matched the known-base output. We have not shown a gain on real scans with film borders. <a href="film-base-results/index.html">Examples and method</a>.</p>
+<h3>3.7 Earlier experiments</h3>
+<p>Earlier tests cover <a href="tone-results/index.html">fixed tone on 22 images</a>, <a href="adaptive-results/index.html">the first adaptive-tone test</a>, <a href="adaptive-validation/index.html">adaptive tone on 32 more images</a>, and <a href="print-results/index.html">print rendering on 54 images</a>. Adaptive tone failed to help in the larger test, so we removed it. These reports describe the code and test counts from each stage.</p>
+<h2>4. Problems Encountered and Discussion</h2><p>We lacked exact reference images. BlueNeg’s references come from scanned prints. Printing and scanning can change color and tone, so not every mismatch comes from AutoNeg. We viewed the images as well as checking their scores.</p>
+<p>Our first BlueNeg download had positive previews and print references. These let us test color correction. We then downloaded DNG negatives to test inversion and the full pipeline. We report the preview and RAW tests apart because they test different steps.</p><p>We used this dataset to build and tune the method, this limits what the scores tell us about new scans. We chose the last eight RAWs by filename and reference availability before testing the fixed milder curve. We had seen related positive previews. Tests on a new dataset would give a better check.</p>
+<p>Color correction raised error on four paired previews. Print rendering raised error on 23 of 62 RAWs compared with fixed tone. The crop tool only trims clear borders. The repair code can miss faint or colored marks. It still needs tests on real damaged scans with restored references.</p>
+
+    <h2>5. Limitations and Future Work</h2>
+<p>We need original negatives to test film-base estimates, inversion, scan preparation, and the full pipeline. Positive previews let us test color correction alone. The <a href="raw-results/index.html">twelve-DNG test</a> first checked the full sequence with a shared linear RAW decode. The 491-preview test covers color correction.</p>
+<p>AutoNeg and darktable use the same decoded 16-bit PNG in these tests. We did not compare their DNG importers. We checked repair on native-resolution crops, but not on full frames at that size. None of the first twelve scans triggered the crop tool. We need more tests with tilted scans, poor framing, and borders.</p>
+<p>Print rendering gave the best mean color error and PSNR of the AutoNeg methods we tested. Some scans still became worse. Calibrated negadoctor had higher SSIM on the matched set. Future tests should use new film rolls and scanners, known bare-film samples, and real damaged scans with restored references. We have not run a user study, we cannot yet judge ease of use.</p>
+
+    <h2>6. Code and Project Materials</h2>
+    <ul>
+      <li><a href="downloads/proposal.docx">Proposal</a></li>
+      <li><a href="downloads/midterm-report.docx">Mid-term report</a></li>
+      <li>Final presentation: forthcoming</li>
+      <li><a href="downloads/autoneg-source.zip">Source code (ZIP)</a></li>
+      <li><a href="downloads/autoneg-runnable.zip">Download AutoNeg (ZIP)</a></li>
+      <li><a href="downloads/evaluation-data.zip">Test data and settings (ZIP)</a></li>
+    </ul>
+    <p>To run AutoNeg, install Python 3.10 or newer with Tk. Download and unzip the app, then open a terminal in the extracted <code>autoneg</code> folder and run:</p>
+    <pre><code>python -m pip install -r requirements.txt
+python AutoNeg.pyz</code></pre>
+    <p>Open a scan in the editor and follow the steps to save a PNG. See the <a href="downloads/RUN.txt">setup guide</a> for more help.</p>
+
+    <h2>References</h2>
+    <ol>
+      <li>Hanyuan Liu et al. <a href="https://huggingface.co/datasets/ttgroup/blueneg-release">BlueNeg: A 35mm Negative Film Dataset for Restoring Channel-Heterogeneous Deterioration</a>, ICCV 2025.</li>
+      <li>darktable. <a href="https://github.com/darktable-org/darktable/blob/release-5.6.2/src/iop/negadoctor.c">Negadoctor implementation</a> and <a href="https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/negadoctor/">documentation</a>. Our inversion is adapted from negadoctor (GPL-3.0-or-later).</li>
+    </ol>
+    <p>All BlueNeg photographs and derived comparisons are Copyrighted by Tien-Tsin Wong.</p>
+  </main>
+</body>
+</html>

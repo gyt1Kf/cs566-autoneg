@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from negative_inversion import _region, _validate_image
+from scan_analysis import detect_frame
 
 
 @dataclass(frozen=True)
@@ -27,39 +28,6 @@ class ScanPreparation:
             "original_shape": list(self.original_shape),
             "output_shape": list(self.image.shape[:2]),
         }
-
-
-def detect_frame(image):
-    h, w = image.shape[:2]
-    full = (0, 0, w, h)
-    if min(h, w) < 32:
-        return full
-    border = np.concatenate((image[0], image[-1], image[:, 0], image[:, -1]))
-    background = np.median(border, axis=0)
-    deviation = np.max(np.abs(border - background), axis=1)
-    tolerance = max(0.008, float(np.percentile(deviation, 95)) * 3)
-    if tolerance > 0.04:
-        return full
-    foreground = np.max(np.abs(image - background), axis=2) > tolerance
-    rows = np.flatnonzero(foreground.mean(axis=1) > 0.10)
-    cols = np.flatnonzero(foreground.mean(axis=0) > 0.10)
-    if not len(rows) or not len(cols):
-        return full
-    x, right = int(cols[0]), int(cols[-1]) + 1
-    y, bottom = int(rows[0]), int(rows[-1]) + 1
-    cw, ch = right - x, bottom - y
-    if min(x, y, w - right, h - bottom) < 2 or cw < 0.6 * w or ch < 0.6 * h:
-        return full
-    outside = foreground.copy()
-    outside[y:bottom, x:right] = False
-    border_area = h * w - cw * ch
-    if outside.sum() / border_area > 0.01:
-        return full
-    edges = (foreground[y, x:right], foreground[bottom - 1, x:right],
-             foreground[y:bottom, x], foreground[y:bottom, right - 1])
-    if min(edge.mean() for edge in edges) < 0.80:
-        return full
-    return x, y, cw, ch
 
 
 def prepare_scan(image, *, automatic=True, crop=None, rotation=0):

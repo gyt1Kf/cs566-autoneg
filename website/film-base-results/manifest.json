@@ -1,0 +1,5189 @@
+{
+  "source_hashes": {
+    "dng_to_png.py": "6e299a6a1f5e62d3531dc913c10376f26e252ac2548e14ef1ac2dee07e7e5d84",
+    "refinement.py": "6b15de0a45afffd40686401b62789d72f4e6b3d237722348e1ccc4b4a16b230c",
+    "color_report.py": "1eab2939bdc87ae675f015bff248acefb36548705b391b7e3aa0e13d96aaf768",
+    "color_correction.py": "c7cd7dfea1173cac0a23b5e2905c69c689efe6f709d861ac125745b1d1bfc5e6",
+    "scan_preparation.py": "366326c98c187b485d49a2710f9e1eeb203b1e4acb915ab16c10d1dccc11c607",
+    "region_detection.py": "ce20ab9269ce35f1b47b8289d7f6f590bca8a3d4f80f1253b1dd9dba1e1bd1bb",
+    "evaluate_color.py": "606af77d450b4d13ab20b9cdfc4dc7319d61df78ae9c5a83c3bff13ca20f5209",
+    "evaluate.py": "a7c1b3d98e3a948224120ff88b8eda6e083cede8ed9e5dae14a05fbaf28b86c2",
+    "negative_inversion.py": "8204408997d595f16ea798e571a60ce6514b13e15e41dbe55bf392a7699c46a4",
+    "main.py": "05b42d96ef9398b5195a7b10bedce61f44908d9a66c0b9c890169029c35cd9b1",
+    "gui.py": "7b587e6c262f39a13fbd2533ca3ebeab234f2d9a7e08896da3df9861a089970c",
+    "evaluate_restoration.py": "7f51f708ffb9b012f813c3075258d9e47060f4de069da0ad2edc736e4d986b84",
+    "scan_analysis.py": "9036297bae4caadbadc74b996abf55f69ffdbb8a63ff4bdd055d90d2df27e54e",
+    "restoration.py": "8d82b3d6d911eea63dd232f7121e430e65354b4c58f1454f7ae4f4d5b4930ad5",
+    "ui/neutral_reference.py": "ebdcff406b2e969d73315ed29ac946129c3bf9beccf7113f1326f2501143bc99",
+    "ui/__init__.py": "7b00a2a7c546c639c4f3ae29f5b0a6af63711ac350622bb639919e92722af534",
+    "ui/editor.py": "abc8b738ece43677907653e7f366f7c7059409a9f54f49ba5b5eb590b48e81a3"
+  },
+  "summary": {
+    "raw_images": 54,
+    "auto_film_border": 0,
+    "pixel_identical_to_fixed": 54,
+    "delta_e_better": 0,
+    "delta_e_worse": 0,
+    "controlled_cases": 12,
+    "controlled_auto_detected": 12,
+    "controlled_known_base_outputs_identical": 12
+  },
+  "controlled_cases": [
+    {
+      "name": "controlled-1-none",
+      "source_photo": "19941218B-26-tokyo",
+      "margin": "none",
+      "known_base": [
+        0.88,
+        0.5,
+        0.28
+      ],
+      "automatic_base": [
+        0.88,
+        0.5,
+        0.28
+      ],
+      "source": "auto_film_border",
+      "maximum_base_rgb_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      },
+      "output_mean_absolute_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      }
+    },
+    {
+      "name": "controlled-1-white",
+      "source_photo": "19941218B-26-tokyo",
+      "margin": "white",
+      "known_base": [
+        0.88,
+        0.5,
+        0.28
+      ],
+      "automatic_base": [
+        0.88,
+        0.5,
+        0.28
+      ],
+      "source": "auto_film_border",
+      "maximum_base_rgb_error": {
+        "percentile": 0.715,
+        "automatic": 0.0
+      },
+      "output_mean_absolute_error": {
+        "percentile": 4.064458247066943,
+        "automatic": 0.0
+      }
+    },
+    {
+      "name": "controlled-1-black",
+      "source_photo": "19941218B-26-tokyo",
+      "margin": "black",
+      "known_base": [
+        0.88,
+        0.5,
+        0.28
+      ],
+      "automatic_base": [
+        0.88,
+        0.5,
+        0.28
+      ],
+      "source": "auto_film_border",
+      "maximum_base_rgb_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      },
+      "output_mean_absolute_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      }
+    },
+    {
+      "name": "controlled-2-none",
+      "source_photo": "19941219C-37-tokyo",
+      "margin": "none",
+      "known_base": [
+        0.855,
+        0.482,
+        0.268
+      ],
+      "automatic_base": [
+        0.855,
+        0.482,
+        0.268
+      ],
+      "source": "auto_film_border",
+      "maximum_base_rgb_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      },
+      "output_mean_absolute_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      }
+    },
+    {
+      "name": "controlled-2-white",
+      "source_photo": "19941219C-37-tokyo",
+      "margin": "white",
+      "known_base": [
+        0.855,
+        0.482,
+        0.268
+      ],
+      "automatic_base": [
+        0.855,
+        0.482,
+        0.268
+      ],
+      "source": "auto_film_border",
+      "maximum_base_rgb_error": {
+        "percentile": 0.727,
+        "automatic": 0.0
+      },
+      "output_mean_absolute_error": {
+        "percentile": 1.3073903685768093,
+        "automatic": 0.0
+      }
+    },
+    {
+      "name": "controlled-2-black",
+      "source_photo": "19941219C-37-tokyo",
+      "margin": "black",
+      "known_base": [
+        0.855,
+        0.482,
+        0.268
+      ],
+      "automatic_base": [
+        0.855,
+        0.482,
+        0.268
+      ],
+      "source": "auto_film_border",
+      "maximum_base_rgb_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      },
+      "output_mean_absolute_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      }
+    },
+    {
+      "name": "controlled-3-none",
+      "source_photo": "19960806A-09-new-orleans-siggraph96",
+      "margin": "none",
+      "known_base": [
+        0.83,
+        0.464,
+        0.256
+      ],
+      "automatic_base": [
+        0.83,
+        0.464,
+        0.256
+      ],
+      "source": "auto_film_border",
+      "maximum_base_rgb_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      },
+      "output_mean_absolute_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      }
+    },
+    {
+      "name": "controlled-3-white",
+      "source_photo": "19960806A-09-new-orleans-siggraph96",
+      "margin": "white",
+      "known_base": [
+        0.83,
+        0.464,
+        0.256
+      ],
+      "automatic_base": [
+        0.83,
+        0.464,
+        0.256
+      ],
+      "source": "auto_film_border",
+      "maximum_base_rgb_error": {
+        "percentile": 0.739,
+        "automatic": 0.0
+      },
+      "output_mean_absolute_error": {
+        "percentile": 1.738151087595532,
+        "automatic": 0.0
+      }
+    },
+    {
+      "name": "controlled-3-black",
+      "source_photo": "19960806A-09-new-orleans-siggraph96",
+      "margin": "black",
+      "known_base": [
+        0.83,
+        0.464,
+        0.256
+      ],
+      "automatic_base": [
+        0.83,
+        0.464,
+        0.256
+      ],
+      "source": "auto_film_border",
+      "maximum_base_rgb_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      },
+      "output_mean_absolute_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      }
+    },
+    {
+      "name": "controlled-4-none",
+      "source_photo": "19960812C-02-grand-canyon",
+      "margin": "none",
+      "known_base": [
+        0.8049999999999999,
+        0.446,
+        0.24400000000000002
+      ],
+      "automatic_base": [
+        0.8049999999999999,
+        0.446,
+        0.24400000000000002
+      ],
+      "source": "auto_film_border",
+      "maximum_base_rgb_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      },
+      "output_mean_absolute_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      }
+    },
+    {
+      "name": "controlled-4-white",
+      "source_photo": "19960812C-02-grand-canyon",
+      "margin": "white",
+      "known_base": [
+        0.8049999999999999,
+        0.446,
+        0.24400000000000002
+      ],
+      "automatic_base": [
+        0.8049999999999999,
+        0.446,
+        0.24400000000000002
+      ],
+      "source": "auto_film_border",
+      "maximum_base_rgb_error": {
+        "percentile": 0.751,
+        "automatic": 0.0
+      },
+      "output_mean_absolute_error": {
+        "percentile": 8.29330289193303,
+        "automatic": 0.0
+      }
+    },
+    {
+      "name": "controlled-4-black",
+      "source_photo": "19960812C-02-grand-canyon",
+      "margin": "black",
+      "known_base": [
+        0.8049999999999999,
+        0.446,
+        0.24400000000000002
+      ],
+      "automatic_base": [
+        0.8049999999999999,
+        0.446,
+        0.24400000000000002
+      ],
+      "source": "auto_film_border",
+      "maximum_base_rgb_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      },
+      "output_mean_absolute_error": {
+        "percentile": 0.0,
+        "automatic": 0.0
+      }
+    }
+  ],
+  "raw_images": [
+    {
+      "name": "19941218B-26-tokyo",
+      "group": "original",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.4819256885633631,
+            0.19690241855497062,
+            0.1488364995803769
+          ],
+          "dmax": 0.7745224661209391,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1338
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1338,
+            2000
+          ],
+          "output_shape": [
+            1338,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 6,
+          "candidate_mask_fraction": 3.5127055306427506e-05,
+          "mask_fraction": 3.5127055306427506e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 15.381770513100859,
+          "ssim": 0.6548848475493623,
+          "delta_e": 18.988516764431743,
+          "chroma_error": 17.35427421080267
+        },
+        "film_base": {
+          "psnr": 15.381770513100859,
+          "ssim": 0.6548848475493623,
+          "delta_e": 18.988516764431743,
+          "chroma_error": 17.35427421080267
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1368,
+        "status": "aligned",
+        "inliers": 1340,
+        "inlier_ratio": 0.97953216374269,
+        "median_reprojection_error": 0.21678149700164795,
+        "reference_feature_coverage": 0.7757277799265169,
+        "valid_fraction": 0.9686904761904762,
+        "transform": [
+          [
+            0.2692276234137857,
+            3.187092244673754e-05,
+            -38.97965374171963
+          ],
+          [
+            -8.000299122487145e-06,
+            0.26915272374009763,
+            -30.00293864682931
+          ],
+          [
+            -5.10055606283643e-08,
+            5.373379604256486e-09,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19941218B-35-tokyo",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.6079499504081788,
+            0.2762951094834821,
+            0.17006179903868163
+          ],
+          "dmax": 1.007498558907753,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1353
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1353,
+            2000
+          ],
+          "output_shape": [
+            1353,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 23,
+          "candidate_mask_fraction": 0.0001459719142645972,
+          "mask_fraction": 0.0001459719142645972,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 13.347196567153043,
+          "ssim": 0.6455790201061619,
+          "delta_e": 20.05596965267968,
+          "chroma_error": 14.595497898869196
+        },
+        "film_base": {
+          "psnr": 13.347196567153043,
+          "ssim": 0.6455790201061619,
+          "delta_e": 20.05596965267968,
+          "chroma_error": 14.595497898869196
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 634,
+        "status": "aligned",
+        "inliers": 516,
+        "inlier_ratio": 0.8138801261829653,
+        "median_reprojection_error": 0.24600937962532043,
+        "reference_feature_coverage": 0.49002242240465244,
+        "valid_fraction": 0.9696536144578313,
+        "transform": [
+          [
+            -0.000278579674032509,
+            0.26593779866869044,
+            -10.796095863977458
+          ],
+          [
+            -0.26749313169537065,
+            -0.0006362053670830269,
+            501.6064418463865
+          ],
+          [
+            -2.223588607500962e-06,
+            -1.2050068644970737e-06,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19941218C-09-tokyo",
+      "group": "development_extra",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.4600900282291905,
+            0.2685740444037537,
+            0.16359197375448234
+          ],
+          "dmax": 0.8682312740383376,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1348
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1348,
+            2000
+          ],
+          "output_shape": [
+            1348,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 3,
+          "candidate_mask_fraction": 2.8560830860534125e-05,
+          "mask_fraction": 2.8560830860534125e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 13.95039207371569,
+          "ssim": 0.7148528087514717,
+          "delta_e": 15.112078838923575,
+          "chroma_error": 22.080537260435303
+        },
+        "film_base": {
+          "psnr": 13.95039207371569,
+          "ssim": 0.7148528087514717,
+          "delta_e": 15.112078838923575,
+          "chroma_error": 22.080537260435303
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 2648,
+        "status": "aligned",
+        "inliers": 2541,
+        "inlier_ratio": 0.9595921450151057,
+        "median_reprojection_error": 0.2309296429157257,
+        "reference_feature_coverage": 0.5308476580016352,
+        "valid_fraction": 0.9696536144578313,
+        "transform": [
+          [
+            -6.834267439203778e-05,
+            0.267251555624751,
+            -12.60556791681206
+          ],
+          [
+            -0.26759741350936955,
+            3.091125565293246e-08,
+            495.2899471401637
+          ],
+          [
+            -2.2127400757338784e-07,
+            6.144956207696496e-09,
+            0.9999999999999999
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19941218C-17-tokyo",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5822537575341421,
+            0.29156939040207525,
+            0.17631799801632717
+          ],
+          "dmax": 0.6268126139805383,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1337
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1337,
+            2000
+          ],
+          "output_shape": [
+            1337,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 15,
+          "candidate_mask_fraction": 0.00011069558713537771,
+          "mask_fraction": 0.00011069558713537771,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 11.434819429907964,
+          "ssim": 0.6093585642740893,
+          "delta_e": 22.850084493815032,
+          "chroma_error": 17.77868964664694
+        },
+        "film_base": {
+          "psnr": 11.434819429907964,
+          "ssim": 0.6093585642740893,
+          "delta_e": 22.850084493815032,
+          "chroma_error": 17.77868964664694
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 2262,
+        "status": "aligned",
+        "inliers": 2177,
+        "inlier_ratio": 0.962422634836428,
+        "median_reprojection_error": 0.18175306916236877,
+        "reference_feature_coverage": 0.6868595954868929,
+        "valid_fraction": 0.9693807339449542,
+        "transform": [
+          [
+            0.2672376002547301,
+            -0.0001383574468932369,
+            -17.559040941895155
+          ],
+          [
+            -3.8241835176694894e-05,
+            0.2669111246512865,
+            -7.7649247559691075
+          ],
+          [
+            -1.4559419518045605e-07,
+            -4.904862550671901e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19941219C-29-tokyo",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5722285954070369,
+            0.290928511482414,
+            0.17459372854200045
+          ],
+          "dmax": 1.1399532219224782,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1346
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1346,
+            2000
+          ],
+          "output_shape": [
+            1346,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 24,
+          "candidate_mask_fraction": 0.00027600297176820206,
+          "mask_fraction": 0.00027600297176820206,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 16.15759968868523,
+          "ssim": 0.746197325254557,
+          "delta_e": 17.256181845501853,
+          "chroma_error": 16.974249334609066
+        },
+        "film_base": {
+          "psnr": 16.15759968868523,
+          "ssim": 0.746197325254557,
+          "delta_e": 17.256181845501853,
+          "chroma_error": 16.974249334609066
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 2421,
+        "status": "aligned",
+        "inliers": 2300,
+        "inlier_ratio": 0.9500206526228832,
+        "median_reprojection_error": 0.298162579536438,
+        "reference_feature_coverage": 0.9000895264204251,
+        "valid_fraction": 0.9695454545454546,
+        "transform": [
+          [
+            0.2658529546903403,
+            -1.6176702968444467e-05,
+            -23.077638354241103
+          ],
+          [
+            6.921959189696577e-06,
+            0.2655144987962901,
+            -5.238375857948139
+          ],
+          [
+            9.557271079110958e-08,
+            -4.638988083080556e-09,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19941219C-37-tokyo",
+      "group": "original",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5831845578698406,
+            0.29692530708781567,
+            0.17846952010376135
+          ],
+          "dmax": 0.9065631961591624,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1351
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1351,
+            2000
+          ],
+          "output_shape": [
+            1351,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 24,
+          "candidate_mask_fraction": 0.0002664692820133235,
+          "mask_fraction": 0.0002664692820133235,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 15.844934468829761,
+          "ssim": 0.7012351451131659,
+          "delta_e": 15.445303223768294,
+          "chroma_error": 13.98668815986771
+        },
+        "film_base": {
+          "psnr": 15.844934468829761,
+          "ssim": 0.7012351451131659,
+          "delta_e": 15.445303223768294,
+          "chroma_error": 13.98668815986771
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 2177,
+        "status": "aligned",
+        "inliers": 2126,
+        "inlier_ratio": 0.9765732659623335,
+        "median_reprojection_error": 0.13903018832206726,
+        "reference_feature_coverage": 0.8727301647157623,
+        "valid_fraction": 0.9699183976261128,
+        "transform": [
+          [
+            0.26930484029300306,
+            -4.580914660949801e-06,
+            -33.25170179900356
+          ],
+          [
+            -2.5666784073459562e-05,
+            0.2691280258769847,
+            -9.310826778335946
+          ],
+          [
+            -6.108591479772405e-08,
+            -4.857953328739827e-08,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19941228F-13-tokyo",
+      "group": "old_validation",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.3694972152285039,
+            0.15997560082398968,
+            0.14232089723048752
+          ],
+          "dmax": 1.618415918623544,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1322
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1322,
+            2000
+          ],
+          "output_shape": [
+            1322,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 31,
+          "candidate_mask_fraction": 0.00022768532526475037,
+          "mask_fraction": 0.00022768532526475037,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 22.938287027538973,
+          "ssim": 0.6259412915850345,
+          "delta_e": 9.023688358744359,
+          "chroma_error": 9.03974802479847
+        },
+        "film_base": {
+          "psnr": 22.938287027538973,
+          "ssim": 0.6259412915850345,
+          "delta_e": 9.023688358744359,
+          "chroma_error": 9.03974802479847
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1832,
+        "status": "aligned",
+        "inliers": 1764,
+        "inlier_ratio": 0.962882096069869,
+        "median_reprojection_error": 0.19972369074821472,
+        "reference_feature_coverage": 0.5455987894758103,
+        "valid_fraction": 0.9695454545454546,
+        "transform": [
+          [
+            0.2692352920228319,
+            -6.654979236540783e-07,
+            -28.141268252917623
+          ],
+          [
+            1.5739727261358997e-05,
+            0.2691695095041937,
+            -14.022914404188713
+          ],
+          [
+            6.137691722291384e-08,
+            -1.1280102335217235e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960805A-06-usa",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.576043350881211,
+            0.2759746700236515,
+            0.18937972075989928
+          ],
+          "dmax": 1.7088721099835642,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1327
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1327,
+            2000
+          ],
+          "output_shape": [
+            1327,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 44,
+          "candidate_mask_fraction": 0.0005881688018085908,
+          "mask_fraction": 0.0005881688018085908,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 22.67435540986259,
+          "ssim": 0.803800864692479,
+          "delta_e": 10.65044280933881,
+          "chroma_error": 11.129499664706213
+        },
+        "film_base": {
+          "psnr": 22.67435540986259,
+          "ssim": 0.803800864692479,
+          "delta_e": 10.65044280933881,
+          "chroma_error": 11.129499664706213
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1040,
+        "status": "aligned",
+        "inliers": 916,
+        "inlier_ratio": 0.8807692307692307,
+        "median_reprojection_error": 0.2550937831401825,
+        "reference_feature_coverage": 0.8335120288571236,
+        "valid_fraction": 0.9698660714285714,
+        "transform": [
+          [
+            0.28389400897455697,
+            5.152756513350349e-05,
+            -59.779657818572765
+          ],
+          [
+            1.72309415010923e-05,
+            0.2838296944531487,
+            -25.532456949838988
+          ],
+          [
+            4.4725250811446154e-08,
+            2.1225987843725813e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960806A-08-new-orleans-siggraph96",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.591805905241474,
+            0.29405662623026113,
+            0.19504081788357366
+          ],
+          "dmax": 1.809056106892349,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1322
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1322,
+            2000
+          ],
+          "output_shape": [
+            1322,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 7,
+          "candidate_mask_fraction": 3.7065052950075644e-05,
+          "mask_fraction": 3.7065052950075644e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 17.337078425547837,
+          "ssim": 0.5441445264101618,
+          "delta_e": 13.330102101998316,
+          "chroma_error": 21.615212757912097
+        },
+        "film_base": {
+          "psnr": 17.337078425547837,
+          "ssim": 0.5441445264101618,
+          "delta_e": 13.330102101998316,
+          "chroma_error": 21.615212757912097
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1602,
+        "status": "aligned",
+        "inliers": 1519,
+        "inlier_ratio": 0.9481897627965044,
+        "median_reprojection_error": 0.30699628591537476,
+        "reference_feature_coverage": 0.8977194073553051,
+        "valid_fraction": 0.9685096153846153,
+        "transform": [
+          [
+            0.2843077762970256,
+            -2.159574930013777e-05,
+            -21.672125200891987
+          ],
+          [
+            -1.218298839932726e-05,
+            0.2836990004265286,
+            -22.537881713536795
+          ],
+          [
+            4.705752728229711e-09,
+            -7.557388624951477e-08,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960806A-09-new-orleans-siggraph96",
+      "group": "original",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.589044022278172,
+            0.29443808651865416,
+            0.19330128938735028
+          ],
+          "dmax": 1.8431112920888733,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1322
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1322,
+            2000
+          ],
+          "output_shape": [
+            1322,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 1,
+          "candidate_mask_fraction": 5.29500756429652e-06,
+          "mask_fraction": 5.29500756429652e-06,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 19.184769981546413,
+          "ssim": 0.547720188383218,
+          "delta_e": 10.723775589520685,
+          "chroma_error": 15.90284581154545
+        },
+        "film_base": {
+          "psnr": 19.184769981546413,
+          "ssim": 0.547720188383218,
+          "delta_e": 10.723775589520685,
+          "chroma_error": 15.90284581154545
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 619,
+        "status": "aligned",
+        "inliers": 578,
+        "inlier_ratio": 0.9337641357027464,
+        "median_reprojection_error": 0.3208351135253906,
+        "reference_feature_coverage": 0.9220819118834991,
+        "valid_fraction": 0.9683252427184466,
+        "transform": [
+          [
+            0.28400152080885743,
+            -8.41991561495384e-06,
+            -45.74580292992149
+          ],
+          [
+            2.392721679257356e-05,
+            0.2833828108872645,
+            -48.339601545059736
+          ],
+          [
+            2.3776897341169703e-09,
+            -2.0043928064601138e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960807A-10-new-orleans-siggraph96",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5889066910811017,
+            0.29062333104448007,
+            0.1957579919127184
+          ],
+          "dmax": 1.683973013196283,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1327
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1327,
+            2000
+          ],
+          "output_shape": [
+            1327,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 22,
+          "candidate_mask_fraction": 0.00011228334589299171,
+          "mask_fraction": 0.00011228334589299171,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 22.35365826255835,
+          "ssim": 0.748568880678124,
+          "delta_e": 8.923092569425512,
+          "chroma_error": 9.42448555105186
+        },
+        "film_base": {
+          "psnr": 22.35365826255835,
+          "ssim": 0.748568880678124,
+          "delta_e": 8.923092569425512,
+          "chroma_error": 9.42448555105186
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1144,
+        "status": "aligned",
+        "inliers": 1069,
+        "inlier_ratio": 0.9344405594405595,
+        "median_reprojection_error": 0.3361826539039612,
+        "reference_feature_coverage": 0.8884827406400271,
+        "valid_fraction": 0.9684485530546624,
+        "transform": [
+          [
+            4.016361640483947e-05,
+            0.28508063905988956,
+            -53.254251740778436
+          ],
+          [
+            -0.2851056351733961,
+            6.263757271779561e-05,
+            544.4938669143107
+          ],
+          [
+            2.715860315059869e-07,
+            1.0622893119573557e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960807A-11-new-orleans-siggraph96",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5637293049515526,
+            0.2771496147096971,
+            0.19142442969405662
+          ],
+          "dmax": 1.989674638724889,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1327
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1327,
+            2000
+          ],
+          "output_shape": [
+            1327,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 12,
+          "candidate_mask_fraction": 8.327053504144688e-05,
+          "mask_fraction": 8.327053504144688e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 21.31044627121396,
+          "ssim": 0.6914963832923838,
+          "delta_e": 8.504609124171226,
+          "chroma_error": 10.594477184789753
+        },
+        "film_base": {
+          "psnr": 21.31044627121396,
+          "ssim": 0.6914963832923838,
+          "delta_e": 8.504609124171226,
+          "chroma_error": 10.594477184789753
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1181,
+        "status": "aligned",
+        "inliers": 1072,
+        "inlier_ratio": 0.90770533446232,
+        "median_reprojection_error": 0.32794132828712463,
+        "reference_feature_coverage": 0.7938338717166455,
+        "valid_fraction": 0.9692692307692308,
+        "transform": [
+          [
+            4.175387019264777e-05,
+            0.28226246981302733,
+            -27.092350633333485
+          ],
+          [
+            -0.28219424898545153,
+            0.00016541135307137036,
+            524.1654289454385
+          ],
+          [
+            2.1230508474578136e-07,
+            6.786701580886033e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960807A-16-new-orleans-siggraph96",
+      "group": "development_extra",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5523155565728237,
+            0.25256733043411916,
+            0.18100251773861295
+          ],
+          "dmax": 1.9566005882131765,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1327
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1327,
+            2000
+          ],
+          "output_shape": [
+            1327,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 25,
+          "candidate_mask_fraction": 0.00016314996232102486,
+          "mask_fraction": 0.00016314996232102486,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 19.092813556474244,
+          "ssim": 0.7020374309392339,
+          "delta_e": 13.417182332292889,
+          "chroma_error": 13.52918211110991
+        },
+        "film_base": {
+          "psnr": 19.092813556474244,
+          "ssim": 0.7020374309392339,
+          "delta_e": 13.417182332292889,
+          "chroma_error": 13.52918211110991
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 883,
+        "status": "aligned",
+        "inliers": 714,
+        "inlier_ratio": 0.8086070215175538,
+        "median_reprojection_error": 0.4047311544418335,
+        "reference_feature_coverage": 0.8458185185252031,
+        "valid_fraction": 0.9697072072072072,
+        "transform": [
+          [
+            0.28363857825665134,
+            5.917101167810481e-05,
+            -42.807876792196495
+          ],
+          [
+            2.3240766737693036e-06,
+            0.28358213072107896,
+            -25.478998716240863
+          ],
+          [
+            -6.715256354667746e-08,
+            3.707370745400943e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960812C-02-grand-canyon",
+      "group": "original",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5001602349889397,
+            0.18654154268711376,
+            0.16598764019226367
+          ],
+          "dmax": 0.7314143719107218,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1356
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1356,
+            2000
+          ],
+          "output_shape": [
+            1356,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 18,
+          "candidate_mask_fraction": 0.00018952802359882006,
+          "mask_fraction": 0.00018952802359882006,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 13.562112028837204,
+          "ssim": 0.6929655382773171,
+          "delta_e": 18.65470325825893,
+          "chroma_error": 20.268399929361518
+        },
+        "film_base": {
+          "psnr": 13.562112028837204,
+          "ssim": 0.6929655382773171,
+          "delta_e": 18.65470325825893,
+          "chroma_error": 20.268399929361518
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1603,
+        "status": "aligned",
+        "inliers": 1550,
+        "inlier_ratio": 0.9669369931378665,
+        "median_reprojection_error": 0.21219110488891602,
+        "reference_feature_coverage": 0.7601463151008503,
+        "valid_fraction": 0.9697604790419162,
+        "transform": [
+          [
+            0.2785734687457776,
+            0.00020249197451343282,
+            -32.81984720815919
+          ],
+          [
+            2.0551525387862817e-05,
+            0.2786261194095546,
+            -23.99457861474952
+          ],
+          [
+            3.967000378468519e-08,
+            4.022636375262648e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960812C-28-grand-canyon",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.49402610818646775,
+            0.20244144350347143,
+            0.15663385976958877
+          ],
+          "dmax": 0.7051351555011115,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1350
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1350,
+            2000
+          ],
+          "output_shape": [
+            1350,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 14,
+          "candidate_mask_fraction": 9.259259259259259e-05,
+          "mask_fraction": 9.259259259259259e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 16.21231931717965,
+          "ssim": 0.6740127432143302,
+          "delta_e": 14.671551161921695,
+          "chroma_error": 12.360873933542608
+        },
+        "film_base": {
+          "psnr": 16.21231931717965,
+          "ssim": 0.6740127432143302,
+          "delta_e": 14.671551161921695,
+          "chroma_error": 12.360873933542608
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1536,
+        "status": "aligned",
+        "inliers": 1509,
+        "inlier_ratio": 0.982421875,
+        "median_reprojection_error": 0.17975714802742004,
+        "reference_feature_coverage": 0.781410098686513,
+        "valid_fraction": 0.9698134328358209,
+        "transform": [
+          [
+            0.2791398035925036,
+            1.1329677164853541e-05,
+            -43.12108276512247
+          ],
+          [
+            5.38585886430065e-06,
+            0.27865375007851045,
+            -19.722956306981615
+          ],
+          [
+            2.8898015992977455e-08,
+            6.449735971052431e-08,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960813E-06-las-vegas",
+      "group": "old_validation",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5462882429236285,
+            0.25685511558709084,
+            0.1795376516365301
+          ],
+          "dmax": 0.8988025890367891,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1351
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1351,
+            2000
+          ],
+          "output_shape": [
+            1351,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 34,
+          "candidate_mask_fraction": 0.00038490007401924503,
+          "mask_fraction": 0.00038490007401924503,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 19.929117148047425,
+          "ssim": 0.7097612052319885,
+          "delta_e": 10.589761026957545,
+          "chroma_error": 11.262918363216599
+        },
+        "film_base": {
+          "psnr": 19.929117148047425,
+          "ssim": 0.7097612052319885,
+          "delta_e": 10.589761026957545,
+          "chroma_error": 11.262918363216599
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 2452,
+        "status": "aligned",
+        "inliers": 2106,
+        "inlier_ratio": 0.8588907014681892,
+        "median_reprojection_error": 0.15701231360435486,
+        "reference_feature_coverage": 0.8214426664935325,
+        "valid_fraction": 0.9697072072072072,
+        "transform": [
+          [
+            0.27935068007280733,
+            -9.510908895990806e-05,
+            -31.876531507115494
+          ],
+          [
+            3.750088703178042e-05,
+            0.2791734282817242,
+            -28.453017699482643
+          ],
+          [
+            1.395878870389819e-07,
+            -2.1366630839601496e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960813E-07-las-vegas",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.552803845273518,
+            0.2561379415579461,
+            0.18361181048294806
+          ],
+          "dmax": 0.85203521580698,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1351
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1351,
+            2000
+          ],
+          "output_shape": [
+            1351,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 15,
+          "candidate_mask_fraction": 0.00011732050333086602,
+          "mask_fraction": 0.00011732050333086602,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 18.634988466646533,
+          "ssim": 0.7561275374752736,
+          "delta_e": 11.935448159631946,
+          "chroma_error": 9.927453181974894
+        },
+        "film_base": {
+          "psnr": 18.634988466646533,
+          "ssim": 0.7561275374752736,
+          "delta_e": 11.935448159631946,
+          "chroma_error": 9.927453181974894
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 2411,
+        "status": "aligned",
+        "inliers": 2330,
+        "inlier_ratio": 0.9664039817503111,
+        "median_reprojection_error": 0.17407643795013428,
+        "reference_feature_coverage": 0.8690014998452312,
+        "valid_fraction": 0.9696536144578313,
+        "transform": [
+          [
+            0.27830245685585947,
+            1.3402736588569005e-05,
+            -7.518500010126237
+          ],
+          [
+            -1.5697837034010367e-05,
+            0.27815266269870903,
+            -26.692037929372823
+          ],
+          [
+            -1.0605093339006404e-07,
+            1.3023761589513096e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960813E-22-las-vegas",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5359884184023829,
+            0.23761348897535667,
+            0.17894254978255894
+          ],
+          "dmax": 0.8572878756070329,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1351
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1351,
+            2000
+          ],
+          "output_shape": [
+            1351,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 15,
+          "candidate_mask_fraction": 0.0001080680977054034,
+          "mask_fraction": 0.0001080680977054034,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 18.55024705182879,
+          "ssim": 0.7205527634115704,
+          "delta_e": 12.644764550884412,
+          "chroma_error": 14.454271290809151
+        },
+        "film_base": {
+          "psnr": 18.55024705182879,
+          "ssim": 0.7205527634115704,
+          "delta_e": 12.644764550884412,
+          "chroma_error": 14.454271290809151
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1894,
+        "status": "aligned",
+        "inliers": 1809,
+        "inlier_ratio": 0.9551214361140443,
+        "median_reprojection_error": 0.1826864629983902,
+        "reference_feature_coverage": 0.5972477015871669,
+        "valid_fraction": 0.9697072072072072,
+        "transform": [
+          [
+            -0.00011245709391691167,
+            0.2780454492257353,
+            -27.189697414633958
+          ],
+          [
+            -0.27831408657479295,
+            0.00012435947330597896,
+            521.8835244212696
+          ],
+          [
+            -4.4232745107449944e-07,
+            1.9043189335568502e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960814E-32-san-francisco",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5786984054322118,
+            0.28207827878233005,
+            0.19000534065766383
+          ],
+          "dmax": 0.9549531806731798,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1352
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1352,
+            2000
+          ],
+          "output_shape": [
+            1352,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 21,
+          "candidate_mask_fraction": 0.00012758875739644971,
+          "mask_fraction": 0.00012758875739644971,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 15.346433519687018,
+          "ssim": 0.7419079149024231,
+          "delta_e": 14.132571968071744,
+          "chroma_error": 12.802157376186438
+        },
+        "film_base": {
+          "psnr": 15.346433519687018,
+          "ssim": 0.7419079149024231,
+          "delta_e": 14.132571968071744,
+          "chroma_error": 12.802157376186438
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1593,
+        "status": "aligned",
+        "inliers": 1437,
+        "inlier_ratio": 0.9020715630885122,
+        "median_reprojection_error": 0.22687548398971558,
+        "reference_feature_coverage": 0.7384695489992978,
+        "valid_fraction": 0.9700221238938053,
+        "transform": [
+          [
+            0.2840239363480994,
+            0.00020716996690728275,
+            -37.133027311062605
+          ],
+          [
+            -4.7168173975262724e-05,
+            0.28416665887275955,
+            -26.393083272490617
+          ],
+          [
+            -1.1975492075643976e-07,
+            5.659262576145747e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960814E-37-san-francisco",
+      "group": "original",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5564049744411383,
+            0.2617990386816205,
+            0.18194857709620813
+          ],
+          "dmax": 2.0583500922106532,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1352
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1352,
+            2000
+          ],
+          "output_shape": [
+            1352,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 24,
+          "candidate_mask_fraction": 0.00017381656804733728,
+          "mask_fraction": 0.00017381656804733728,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 21.447508312893667,
+          "ssim": 0.7103161341770924,
+          "delta_e": 11.090707540006582,
+          "chroma_error": 12.244428126140301
+        },
+        "film_base": {
+          "psnr": 21.447508312893667,
+          "ssim": 0.7103161341770924,
+          "delta_e": 11.090707540006582,
+          "chroma_error": 12.244428126140301
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1417,
+        "status": "aligned",
+        "inliers": 1237,
+        "inlier_ratio": 0.8729710656316161,
+        "median_reprojection_error": 0.25884464383125305,
+        "reference_feature_coverage": 0.8573701075305554,
+        "valid_fraction": 0.9697072072072072,
+        "transform": [
+          [
+            0.27929727812110106,
+            -0.00011980782861289343,
+            -40.90307823334066
+          ],
+          [
+            -2.4768535664217952e-05,
+            0.2792507147556623,
+            -28.153527313506913
+          ],
+          [
+            -2.570272032070116e-07,
+            2.1340930612961764e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960814F-08-san-francisco",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5697261005569543,
+            0.27225146868085753,
+            0.18545815213244832
+          ],
+          "dmax": 0.9620775835133306,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1351
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1351,
+            2000
+          ],
+          "output_shape": [
+            1351,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 7,
+          "candidate_mask_fraction": 4.959289415247965e-05,
+          "mask_fraction": 4.959289415247965e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 19.633230385200285,
+          "ssim": 0.7558874157337164,
+          "delta_e": 11.025200995585216,
+          "chroma_error": 10.199289383124704
+        },
+        "film_base": {
+          "psnr": 19.633230385200285,
+          "ssim": 0.7558874157337164,
+          "delta_e": 11.025200995585216,
+          "chroma_error": 10.199289383124704
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 2023,
+        "status": "aligned",
+        "inliers": 1941,
+        "inlier_ratio": 0.9594661393969353,
+        "median_reprojection_error": 0.26591113209724426,
+        "reference_feature_coverage": 0.8760348712385784,
+        "valid_fraction": 0.9698660714285714,
+        "transform": [
+          [
+            -6.598369781787732e-05,
+            0.27888565445041824,
+            -24.965161537661853
+          ],
+          [
+            -0.27906753160016007,
+            -2.596949204759231e-05,
+            530.5755611596348
+          ],
+          [
+            -3.78749685777791e-07,
+            -9.420189867171618e-08,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960814F-11-san-francisco",
+      "group": "development_extra",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5830930037384604,
+            0.28253604943923094,
+            0.1897764553292134
+          ],
+          "dmax": 0.8988884597185464,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1348
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1348,
+            2000
+          ],
+          "output_shape": [
+            1348,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 17,
+          "candidate_mask_fraction": 0.00010905044510385756,
+          "mask_fraction": 0.00010905044510385756,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 17.845532846402936,
+          "ssim": 0.7196865055231578,
+          "delta_e": 16.503854926401658,
+          "chroma_error": 15.763263167474902
+        },
+        "film_base": {
+          "psnr": 17.845532846402936,
+          "ssim": 0.7196865055231578,
+          "delta_e": 16.503854926401658,
+          "chroma_error": 15.763263167474902
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 2118,
+        "status": "aligned",
+        "inliers": 1931,
+        "inlier_ratio": 0.9117091595845137,
+        "median_reprojection_error": 0.20587418973445892,
+        "reference_feature_coverage": 0.9168828089002964,
+        "valid_fraction": 0.9697072072072072,
+        "transform": [
+          [
+            -1.9112487239894318e-05,
+            0.27928348639278605,
+            -21.11835887060044
+          ],
+          [
+            -0.2795222544940527,
+            -2.8172278330557906e-06,
+            501.94231354788167
+          ],
+          [
+            -8.327628003374335e-08,
+            2.2538118349055247e-08,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960815F-30-golden-gate",
+      "group": "original",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.33278400854505225,
+            0.17413597314412396,
+            0.15500114442664226
+          ],
+          "dmax": 0.822591505880075,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1362
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1362,
+            2000
+          ],
+          "output_shape": [
+            1362,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 54,
+          "candidate_mask_fraction": 0.0003091042584434655,
+          "mask_fraction": 0.0003091042584434655,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 15.483587201963385,
+          "ssim": 0.6619167570470356,
+          "delta_e": 14.761084097162453,
+          "chroma_error": 13.976793902504436
+        },
+        "film_base": {
+          "psnr": 15.483587201963385,
+          "ssim": 0.6619167570470356,
+          "delta_e": 14.761084097162453,
+          "chroma_error": 13.976793902504436
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 172,
+        "status": "aligned",
+        "inliers": 95,
+        "inlier_ratio": 0.5523255813953488,
+        "median_reprojection_error": 0.6315566897392273,
+        "reference_feature_coverage": 0.44395825617711676,
+        "valid_fraction": 0.9694908814589666,
+        "transform": [
+          [
+            0.2777725481339006,
+            0.000577464343657907,
+            -42.90024211352618
+          ],
+          [
+            -0.00033362657960264984,
+            0.27851039583244475,
+            -30.519699310680114
+          ],
+          [
+            -1.1567729840932347e-06,
+            2.0501977283241973e-06,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960815F-35-golden-gate",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.3944304570077058,
+            0.20953688868543527,
+            0.16386663614862287
+          ],
+          "dmax": 0.8358360775585044,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1351
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1351,
+            2000
+          ],
+          "output_shape": [
+            1351,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 6,
+          "candidate_mask_fraction": 5.9585492227979276e-05,
+          "mask_fraction": 5.9585492227979276e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 18.0831727018261,
+          "ssim": 0.730017238835517,
+          "delta_e": 12.16239764336321,
+          "chroma_error": 13.94957621355478
+        },
+        "film_base": {
+          "psnr": 18.0831727018261,
+          "ssim": 0.730017238835517,
+          "delta_e": 12.16239764336321,
+          "chroma_error": 13.94957621355478
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 340,
+        "status": "aligned",
+        "inliers": 238,
+        "inlier_ratio": 0.7,
+        "median_reprojection_error": 0.503921389579773,
+        "reference_feature_coverage": 0.5371464479345676,
+        "valid_fraction": 0.9696536144578313,
+        "transform": [
+          [
+            -0.0004772620160011383,
+            0.27638968109988726,
+            -27.10821150233098
+          ],
+          [
+            -0.2770756917975413,
+            -2.0461147444498823e-05,
+            510.3906163319883
+          ],
+          [
+            -1.6790478837851298e-06,
+            6.162551230354855e-08,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960815G-06-golden-gate-park",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.4733653772793164,
+            0.20053406576638438,
+            0.16232547493705654
+          ],
+          "dmax": 0.9322702471590033,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1354
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1354,
+            2000
+          ],
+          "output_shape": [
+            1354,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 17,
+          "candidate_mask_fraction": 0.0001307237813884786,
+          "mask_fraction": 0.0001307237813884786,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 24.872666952165467,
+          "ssim": 0.8257467199437409,
+          "delta_e": 7.0691777074957,
+          "chroma_error": 8.931421747706636
+        },
+        "film_base": {
+          "psnr": 24.872666952165467,
+          "ssim": 0.8257467199437409,
+          "delta_e": 7.0691777074957,
+          "chroma_error": 8.931421747706636
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1171,
+        "status": "aligned",
+        "inliers": 1061,
+        "inlier_ratio": 0.9060631938514091,
+        "median_reprojection_error": 0.22817717492580414,
+        "reference_feature_coverage": 0.6052664216138632,
+        "valid_fraction": 0.9697604790419162,
+        "transform": [
+          [
+            0.2787724112831277,
+            0.00011814489245731377,
+            -39.69461873000666
+          ],
+          [
+            -3.578426673045926e-05,
+            0.2787149897293171,
+            -27.39182716988033
+          ],
+          [
+            -1.7888654216586884e-07,
+            2.64867079535448e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960815G-09-golden-gate-park",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5883115892271306,
+            0.28621347371633477,
+            0.1919737544823377
+          ],
+          "dmax": 1.2040636648860341,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1341
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1341,
+            2000
+          ],
+          "output_shape": [
+            1341,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 4,
+          "candidate_mask_fraction": 1.603281133482476e-05,
+          "mask_fraction": 1.603281133482476e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 20.616037245979403,
+          "ssim": 0.7906729965616268,
+          "delta_e": 9.629197631753044,
+          "chroma_error": 9.989014457601563
+        },
+        "film_base": {
+          "psnr": 20.616037245979403,
+          "ssim": 0.7906729965616268,
+          "delta_e": 9.629197631753044,
+          "chroma_error": 9.989014457601563
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1833,
+        "status": "aligned",
+        "inliers": 1802,
+        "inlier_ratio": 0.9830878341516639,
+        "median_reprojection_error": 0.17297331988811493,
+        "reference_feature_coverage": 0.7854611816913443,
+        "valid_fraction": 0.9695454545454546,
+        "transform": [
+          [
+            -2.4529268692119986e-06,
+            0.27803810480327373,
+            -21.5879189686183
+          ],
+          [
+            -0.27809004716519375,
+            4.675151238007651e-05,
+            538.0057020040418
+          ],
+          [
+            -1.1848436694993078e-07,
+            2.0128931741397627e-07,
+            0.9999999999999999
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960816G-22-stanford",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5572137178606876,
+            0.24971389333943694,
+            0.17889677271686885
+          ],
+          "dmax": 0.8191142324813122,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1354
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1354,
+            2000
+          ],
+          "output_shape": [
+            1354,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 9,
+          "candidate_mask_fraction": 3.951255539143279e-05,
+          "mask_fraction": 3.951255539143279e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 17.656442558460355,
+          "ssim": 0.7369669667582404,
+          "delta_e": 11.11736488698482,
+          "chroma_error": 9.084980906963875
+        },
+        "film_base": {
+          "psnr": 17.656442558460355,
+          "ssim": 0.7369669667582404,
+          "delta_e": 11.11736488698482,
+          "chroma_error": 9.084980906963875
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1186,
+        "status": "aligned",
+        "inliers": 1113,
+        "inlier_ratio": 0.9384485666104553,
+        "median_reprojection_error": 0.23473159968852997,
+        "reference_feature_coverage": 0.7515806292971439,
+        "valid_fraction": 0.9694908814589666,
+        "transform": [
+          [
+            0.2770685216190832,
+            -0.00010662281827990378,
+            -24.548195999179477
+          ],
+          [
+            0.00012172366307963996,
+            0.2768053627586624,
+            -28.62821667772279
+          ],
+          [
+            4.138246518238976e-07,
+            -3.0563242870484553e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960816G-24-stanford",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.36470589761196553,
+            0.13255512321660182,
+            0.14108491645685511
+          ],
+          "dmax": 1.7896507088576068,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1344
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1344,
+            2000
+          ],
+          "output_shape": [
+            1344,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 12,
+          "candidate_mask_fraction": 0.00011383928571428572,
+          "mask_fraction": 0.00011383928571428572,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 18.113622627142416,
+          "ssim": 0.7259236812300452,
+          "delta_e": 11.682963059442741,
+          "chroma_error": 10.798678057931998
+        },
+        "film_base": {
+          "psnr": 18.113622627142416,
+          "ssim": 0.7259236812300452,
+          "delta_e": 11.682963059442741,
+          "chroma_error": 10.798678057931998
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1493,
+        "status": "aligned",
+        "inliers": 1431,
+        "inlier_ratio": 0.9584728734092431,
+        "median_reprojection_error": 0.2514381408691406,
+        "reference_feature_coverage": 0.8440644033640128,
+        "valid_fraction": 0.9697072072072072,
+        "transform": [
+          [
+            -9.32948091841711e-06,
+            0.27927269481209294,
+            -25.344534838889366
+          ],
+          [
+            -0.2793154261802904,
+            -4.665854349991522e-05,
+            520.1187907870291
+          ],
+          [
+            6.43042559160241e-08,
+            -2.1036889896926594e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960816G-37-stanford",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5626459143968872,
+            0.2716411078049897,
+            0.19162279697871368
+          ],
+          "dmax": 1.9560025705388924,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1344
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1344,
+            2000
+          ],
+          "output_shape": [
+            1344,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 13,
+          "candidate_mask_fraction": 7.142857142857143e-05,
+          "mask_fraction": 7.142857142857143e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 23.239880851487897,
+          "ssim": 0.763418254930485,
+          "delta_e": 9.863261541425537,
+          "chroma_error": 10.086412828189777
+        },
+        "film_base": {
+          "psnr": 23.239880851487897,
+          "ssim": 0.763418254930485,
+          "delta_e": 9.863261541425537,
+          "chroma_error": 10.086412828189777
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 287,
+        "status": "aligned",
+        "inliers": 225,
+        "inlier_ratio": 0.7839721254355401,
+        "median_reprojection_error": 0.29791775345802307,
+        "reference_feature_coverage": 0.8128176523831738,
+        "valid_fraction": 0.9694359756097561,
+        "transform": [
+          [
+            -1.836828842859092e-05,
+            0.2792119923537208,
+            -24.340867855203943
+          ],
+          [
+            -0.2792378376500826,
+            0.00018495491388379663,
+            513.2293438269078
+          ],
+          [
+            3.10272812417239e-08,
+            5.131052948449254e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960816H-04-stanford",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5863431754024567,
+            0.28885328450446324,
+            0.19275197985809361
+          ],
+          "dmax": 1.2538981543300851,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1350
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1350,
+            2000
+          ],
+          "output_shape": [
+            1350,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 35,
+          "candidate_mask_fraction": 0.00027444444444444445,
+          "mask_fraction": 0.00027444444444444445,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 16.454138977342318,
+          "ssim": 0.6561842106120184,
+          "delta_e": 13.41665660955049,
+          "chroma_error": 8.191916577891728
+        },
+        "film_base": {
+          "psnr": 16.454138977342318,
+          "ssim": 0.6561842106120184,
+          "delta_e": 13.41665660955049,
+          "chroma_error": 8.191916577891728
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1514,
+        "status": "aligned",
+        "inliers": 1397,
+        "inlier_ratio": 0.9227212681638045,
+        "median_reprojection_error": 0.25544580817222595,
+        "reference_feature_coverage": 0.7087015641315549,
+        "valid_fraction": 0.9695996978851964,
+        "transform": [
+          [
+            0.27929541046586254,
+            -2.3891326899721816e-05,
+            -66.3584613611391
+          ],
+          [
+            1.5058254577058377e-05,
+            0.27841521386192963,
+            -24.761680414013632
+          ],
+          [
+            3.374301430712666e-08,
+            6.915511515939206e-08,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960816H-05-stanford",
+      "group": "original",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.572823697261008,
+            0.27954528114747845,
+            0.18939497978179598
+          ],
+          "dmax": 0.9023320557665826,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1346
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1346,
+            2000
+          ],
+          "output_shape": [
+            1346,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 8,
+          "candidate_mask_fraction": 4.643387815750371e-05,
+          "mask_fraction": 4.643387815750371e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 14.70520772538305,
+          "ssim": 0.679285236872125,
+          "delta_e": 15.537039281953241,
+          "chroma_error": 12.779178444414967
+        },
+        "film_base": {
+          "psnr": 14.70520772538305,
+          "ssim": 0.679285236872125,
+          "delta_e": 15.537039281953241,
+          "chroma_error": 12.779178444414967
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1439,
+        "status": "aligned",
+        "inliers": 1363,
+        "inlier_ratio": 0.9471855455177206,
+        "median_reprojection_error": 0.20330572128295898,
+        "reference_feature_coverage": 0.6368454407835813,
+        "valid_fraction": 0.9686904761904762,
+        "transform": [
+          [
+            3.019057032898625e-05,
+            -0.2804172089038545,
+            357.0190118109174
+          ],
+          [
+            0.2804460794741514,
+            2.152620330118095e-05,
+            -37.82922428041529
+          ],
+          [
+            3.454388509724789e-07,
+            1.0670658754423288e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960817H-14-uc-berkeley",
+      "group": "development_extra",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5733425040054957,
+            0.26623941405355916,
+            0.18826581216144045
+          ],
+          "dmax": 1.9278784322014904,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1352
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1352,
+            2000
+          ],
+          "output_shape": [
+            1352,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 4,
+          "candidate_mask_fraction": 2.5887573964497042e-05,
+          "mask_fraction": 2.5887573964497042e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 22.00039959056558,
+          "ssim": 0.7742287950546881,
+          "delta_e": 11.75374935883569,
+          "chroma_error": 14.197600723545525
+        },
+        "film_base": {
+          "psnr": 22.00039959056558,
+          "ssim": 0.7742287950546881,
+          "delta_e": 11.75374935883569,
+          "chroma_error": 14.197600723545525
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1402,
+        "status": "aligned",
+        "inliers": 1334,
+        "inlier_ratio": 0.9514978601997147,
+        "median_reprojection_error": 0.20637944340705872,
+        "reference_feature_coverage": 0.840523190004817,
+        "valid_fraction": 0.9699183976261128,
+        "transform": [
+          [
+            0.2816140231923266,
+            -6.107430597828418e-05,
+            -50.19859342472727
+          ],
+          [
+            1.3536381096216064e-05,
+            0.2817410409321189,
+            -25.053921853995803
+          ],
+          [
+            1.0025632489341759e-07,
+            5.287752520717613e-08,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960817H-15-uc-berkeley",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5245899290455507,
+            0.22320897230487527,
+            0.17088578622110323
+          ],
+          "dmax": 2.0190569159877683,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1352
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1352,
+            2000
+          ],
+          "output_shape": [
+            1352,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 36,
+          "candidate_mask_fraction": 0.00028883136094674556,
+          "mask_fraction": 0.00028883136094674556,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 21.417795699745955,
+          "ssim": 0.7849515606841986,
+          "delta_e": 13.619038070550912,
+          "chroma_error": 15.569705407719162
+        },
+        "film_base": {
+          "psnr": 21.417795699745955,
+          "ssim": 0.7849515606841986,
+          "delta_e": 13.619038070550912,
+          "chroma_error": 15.569705407719162
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1092,
+        "status": "aligned",
+        "inliers": 1007,
+        "inlier_ratio": 0.9221611721611722,
+        "median_reprojection_error": 0.25303128361701965,
+        "reference_feature_coverage": 0.7845711153909941,
+        "valid_fraction": 0.9697072072072072,
+        "transform": [
+          [
+            0.27978654298972355,
+            2.842919813945306e-05,
+            -47.30502658264022
+          ],
+          [
+            1.1860597940616452e-05,
+            0.2799721467384161,
+            -26.925776231185136
+          ],
+          [
+            4.146833633760928e-08,
+            1.9117087822670958e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960818H-26-san-francisco",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5708705271992065,
+            0.2649271381704433,
+            0.190951400015259
+          ],
+          "dmax": 0.8981652273069022,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1354
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1354,
+            2000
+          ],
+          "output_shape": [
+            1354,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 9,
+          "candidate_mask_fraction": 7.127031019202364e-05,
+          "mask_fraction": 7.127031019202364e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 22.291955304374603,
+          "ssim": 0.8136961514270881,
+          "delta_e": 7.404797175425507,
+          "chroma_error": 5.912189995597172
+        },
+        "film_base": {
+          "psnr": 22.291955304374603,
+          "ssim": 0.8136961514270881,
+          "delta_e": 7.404797175425507,
+          "chroma_error": 5.912189995597172
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 593,
+        "status": "aligned",
+        "inliers": 541,
+        "inlier_ratio": 0.9123102866779089,
+        "median_reprojection_error": 0.3938010334968567,
+        "reference_feature_coverage": 0.7242602186013536,
+        "valid_fraction": 0.9697604790419162,
+        "transform": [
+          [
+            -0.0002641896767757751,
+            0.27962601642389423,
+            -22.336147140469713
+          ],
+          [
+            -0.27968838275412194,
+            9.220515832290226e-05,
+            526.725692255266
+          ],
+          [
+            -5.619394946003156e-07,
+            3.494567842356045e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960818H-31-san-francisco",
+      "group": "original",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5111009384298466,
+            0.2220950637064164,
+            0.16870374608987565
+          ],
+          "dmax": 0.7233637802113557,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1348
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1348,
+            2000
+          ],
+          "output_shape": [
+            1348,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 20,
+          "candidate_mask_fraction": 0.0001316765578635015,
+          "mask_fraction": 0.0001316765578635015,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 21.20274716912229,
+          "ssim": 0.7684955946675942,
+          "delta_e": 11.61149225723441,
+          "chroma_error": 12.234960603105064
+        },
+        "film_base": {
+          "psnr": 21.20274716912229,
+          "ssim": 0.7684955946675942,
+          "delta_e": 11.61149225723441,
+          "chroma_error": 12.234960603105064
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 259,
+        "status": "aligned",
+        "inliers": 236,
+        "inlier_ratio": 0.9111969111969112,
+        "median_reprojection_error": 0.3664880692958832,
+        "reference_feature_coverage": 0.4769894407334647,
+        "valid_fraction": 0.968984375,
+        "transform": [
+          [
+            0.2810764885887044,
+            0.000226909787306155,
+            -29.927429574357244
+          ],
+          [
+            0.0001501611105167656,
+            0.28085259706602966,
+            -41.780385539210926
+          ],
+          [
+            5.756199681574739e-07,
+            6.265782412258256e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960818I-09-bayarea",
+      "group": "old_validation",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.46718548867017873,
+            0.19047837033646142,
+            0.16359197375448234
+          ],
+          "dmax": 0.7342136512188367,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1348
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1348,
+            2000
+          ],
+          "output_shape": [
+            1348,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 9,
+          "candidate_mask_fraction": 5.897626112759644e-05,
+          "mask_fraction": 5.897626112759644e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 22.197446837407057,
+          "ssim": 0.7565090560296304,
+          "delta_e": 8.25050837641282,
+          "chroma_error": 9.459812420377373
+        },
+        "film_base": {
+          "psnr": 22.197446837407057,
+          "ssim": 0.7565090560296304,
+          "delta_e": 8.25050837641282,
+          "chroma_error": 9.459812420377373
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 476,
+        "status": "aligned",
+        "inliers": 444,
+        "inlier_ratio": 0.9327731092436975,
+        "median_reprojection_error": 0.3115893602371216,
+        "reference_feature_coverage": 0.6996506457159226,
+        "valid_fraction": 0.9695454545454546,
+        "transform": [
+          [
+            0.2786864587035949,
+            -0.00020024024927243583,
+            -37.8279171325652
+          ],
+          [
+            -8.39224216023102e-05,
+            0.27830738379405956,
+            -29.113909618225403
+          ],
+          [
+            -3.583468361771801e-07,
+            -1.1454825427081262e-06,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960818I-11-bayarea",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5236438544289311,
+            0.24022279697871618,
+            0.1681086442359045
+          ],
+          "dmax": 0.8971446230136392,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1349
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1349,
+            2000
+          ],
+          "output_shape": [
+            1349,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 10,
+          "candidate_mask_fraction": 5.670867309117865e-05,
+          "mask_fraction": 5.670867309117865e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 19.62207287837527,
+          "ssim": 0.7668872750140624,
+          "delta_e": 9.516003195002526,
+          "chroma_error": 9.280993168984805
+        },
+        "film_base": {
+          "psnr": 19.62207287837527,
+          "ssim": 0.7668872750140624,
+          "delta_e": 9.516003195002526,
+          "chroma_error": 9.280993168984805
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 915,
+        "status": "aligned",
+        "inliers": 868,
+        "inlier_ratio": 0.9486338797814208,
+        "median_reprojection_error": 0.252985417842865,
+        "reference_feature_coverage": 0.5978193181508962,
+        "valid_fraction": 0.9694359756097561,
+        "transform": [
+          [
+            0.2790290895350807,
+            4.845686585682293e-05,
+            -39.87016280145102
+          ],
+          [
+            -4.95565314910912e-05,
+            0.2789788662805246,
+            -28.634052887635384
+          ],
+          [
+            -9.55409075722097e-08,
+            -3.231833054138913e-08,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960820I-15-yokohama",
+      "group": "original",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.4678873884184024,
+            0.20154116121156634,
+            0.15916685740444037
+          ],
+          "dmax": 1.0018878387085406,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1359
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1359,
+            2000
+          ],
+          "output_shape": [
+            1359,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 27,
+          "candidate_mask_fraction": 0.00015415746872700516,
+          "mask_fraction": 0.00015415746872700516,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 15.223543899745959,
+          "ssim": 0.7354500762710753,
+          "delta_e": 15.911784889177476,
+          "chroma_error": 11.778065682151228
+        },
+        "film_base": {
+          "psnr": 15.223543899745959,
+          "ssim": 0.7354500762710753,
+          "delta_e": 15.911784889177476,
+          "chroma_error": 11.778065682151228
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 2729,
+        "status": "aligned",
+        "inliers": 2540,
+        "inlier_ratio": 0.9307438622205936,
+        "median_reprojection_error": 0.17072032392024994,
+        "reference_feature_coverage": 0.8890243432073788,
+        "valid_fraction": 0.9699183976261128,
+        "transform": [
+          [
+            7.989100441434622e-06,
+            0.2786184662672137,
+            -25.112332946957157
+          ],
+          [
+            -0.27873354050951155,
+            1.0687881241247806e-06,
+            529.2646409616133
+          ],
+          [
+            -3.5049172102010948e-09,
+            -1.635691274551173e-08,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960820I-22-yokohama",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.27496757457846954,
+            0.10307469291218432,
+            0.1343709620813331
+          ],
+          "dmax": 0.6056416221994727,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1351
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1351,
+            2000
+          ],
+          "output_shape": [
+            1351,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 17,
+          "candidate_mask_fraction": 0.0001154700222057735,
+          "mask_fraction": 0.0001154700222057735,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 16.111668636423577,
+          "ssim": 0.5991197805829483,
+          "delta_e": 14.488928832897031,
+          "chroma_error": 16.37135627342158
+        },
+        "film_base": {
+          "psnr": 16.111668636423577,
+          "ssim": 0.5991197805829483,
+          "delta_e": 14.488928832897031,
+          "chroma_error": 16.37135627342158
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1126,
+        "status": "aligned",
+        "inliers": 972,
+        "inlier_ratio": 0.8632326820603907,
+        "median_reprojection_error": 0.248494490981102,
+        "reference_feature_coverage": 0.5593894360582989,
+        "valid_fraction": 0.9697604790419162,
+        "transform": [
+          [
+            0.2789714080498891,
+            5.720947989883803e-05,
+            -46.55825488021945
+          ],
+          [
+            -6.65539979432258e-05,
+            0.2789164704311443,
+            -28.840479283605337
+          ],
+          [
+            -1.0241574184866165e-07,
+            2.2872117082809356e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960820I-34-yokohama",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.40318915083543394,
+            0.14496072327764042,
+            0.1450370031280995
+          ],
+          "dmax": 0.5912010655951265,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1351
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1351,
+            2000
+          ],
+          "output_shape": [
+            1351,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 13,
+          "candidate_mask_fraction": 7.031828275351591e-05,
+          "mask_fraction": 7.031828275351591e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 19.991985274546792,
+          "ssim": 0.586530636456261,
+          "delta_e": 10.629505625795218,
+          "chroma_error": 17.56894014292557
+        },
+        "film_base": {
+          "psnr": 19.991985274546792,
+          "ssim": 0.586530636456261,
+          "delta_e": 10.629505625795218,
+          "chroma_error": 17.56894014292557
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1037,
+        "status": "aligned",
+        "inliers": 999,
+        "inlier_ratio": 0.9633558341369335,
+        "median_reprojection_error": 0.24669486284255981,
+        "reference_feature_coverage": 0.5697628437565962,
+        "valid_fraction": 0.9693807339449542,
+        "transform": [
+          [
+            0.2779888216448451,
+            9.512628023645386e-05,
+            -29.714155624135334
+          ],
+          [
+            -2.0405931999415867e-05,
+            0.27799515549021037,
+            -30.593311353819
+          ],
+          [
+            -8.689687398584774e-08,
+            3.818270996952471e-08,
+            0.9999999999999999
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960820I-36-yokohama",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5427939269092851,
+            0.2469520103761349,
+            0.17817959868772412
+          ],
+          "dmax": 1.217258138541081,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1351
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1351,
+            2000
+          ],
+          "output_shape": [
+            1351,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 17,
+          "candidate_mask_fraction": 0.00011361954108068098,
+          "mask_fraction": 0.00011361954108068098,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 20.6985567411953,
+          "ssim": 0.805265450444524,
+          "delta_e": 9.199932749422173,
+          "chroma_error": 11.06001181990168
+        },
+        "film_base": {
+          "psnr": 20.6985567411953,
+          "ssim": 0.805265450444524,
+          "delta_e": 9.199932749422173,
+          "chroma_error": 11.06001181990168
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1127,
+        "status": "aligned",
+        "inliers": 999,
+        "inlier_ratio": 0.8864241348713399,
+        "median_reprojection_error": 0.33270832896232605,
+        "reference_feature_coverage": 0.842265253079811,
+        "valid_fraction": 0.9694359756097561,
+        "transform": [
+          [
+            0.27677421521566337,
+            0.00010638328131753758,
+            -42.886979637436404
+          ],
+          [
+            -2.6624238604328598e-05,
+            0.2766092853247267,
+            -30.86304783012992
+          ],
+          [
+            -1.5617653578517166e-07,
+            5.018486527216137e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960820J-09-yokohama",
+      "group": "development_extra",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5338368810559243,
+            0.2417639429312581,
+            0.15968566414892804
+          ],
+          "dmax": 1.7404723459730245,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1333
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1333,
+            2000
+          ],
+          "output_shape": [
+            1333,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 17,
+          "candidate_mask_fraction": 0.00014628657164291072,
+          "mask_fraction": 0.00014628657164291072,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 20.427262631324226,
+          "ssim": 0.7623704776557325,
+          "delta_e": 10.092320347662236,
+          "chroma_error": 8.641096282645021
+        },
+        "film_base": {
+          "psnr": 20.427262631324226,
+          "ssim": 0.7623704776557325,
+          "delta_e": 10.092320347662236,
+          "chroma_error": 8.641096282645021
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 2230,
+        "status": "aligned",
+        "inliers": 2108,
+        "inlier_ratio": 0.9452914798206278,
+        "median_reprojection_error": 0.21833425760269165,
+        "reference_feature_coverage": 0.9081124691210164,
+        "valid_fraction": 0.9697072072072072,
+        "transform": [
+          [
+            -1.2760562858164211e-05,
+            0.28175548598427524,
+            -19.41859523596339
+          ],
+          [
+            -0.2818564470476337,
+            2.2189829938856494e-05,
+            487.43229835619934
+          ],
+          [
+            -7.655243724751042e-08,
+            8.477307828808434e-08,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960820J-11-yokohama",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5097123674372472,
+            0.2268863965819791,
+            0.15492484931715877
+          ],
+          "dmax": 1.8318376466148825,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1340
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1340,
+            2000
+          ],
+          "output_shape": [
+            1340,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 20,
+          "candidate_mask_fraction": 0.00013358208955223882,
+          "mask_fraction": 0.00013358208955223882,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 15.99756308835847,
+          "ssim": 0.7563784903030044,
+          "delta_e": 12.722506240837184,
+          "chroma_error": 9.226183967310963
+        },
+        "film_base": {
+          "psnr": 15.99756308835847,
+          "ssim": 0.7563784903030044,
+          "delta_e": 12.722506240837184,
+          "chroma_error": 9.226183967310963
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1893,
+        "status": "aligned",
+        "inliers": 1786,
+        "inlier_ratio": 0.9434759640781828,
+        "median_reprojection_error": 0.23053793609142303,
+        "reference_feature_coverage": 0.7831651159280173,
+        "valid_fraction": 0.9695996978851964,
+        "transform": [
+          [
+            0.28008879813385745,
+            -5.366534668868784e-06,
+            -35.145959490848014
+          ],
+          [
+            -2.8941768128457775e-05,
+            0.2797928929985163,
+            -20.936893161578094
+          ],
+          [
+            -9.542253570114629e-08,
+            -2.2799380479608998e-09,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960820J-14-yokohama",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5298695506218076,
+            0.25009536888685435,
+            0.16514839398794537
+          ],
+          "dmax": 1.6893839181972603,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1346
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1346,
+            2000
+          ],
+          "output_shape": [
+            1346,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 4,
+          "candidate_mask_fraction": 2.9717682020802376e-05,
+          "mask_fraction": 2.9717682020802376e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 19.11841621862024,
+          "ssim": 0.5873284430629123,
+          "delta_e": 11.728975883915092,
+          "chroma_error": 13.464138798539336
+        },
+        "film_base": {
+          "psnr": 19.11841621862024,
+          "ssim": 0.5873284430629123,
+          "delta_e": 11.728975883915092,
+          "chroma_error": 13.464138798539336
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 955,
+        "status": "aligned",
+        "inliers": 914,
+        "inlier_ratio": 0.9570680628272251,
+        "median_reprojection_error": 0.3577348589897156,
+        "reference_feature_coverage": 0.8303935802409795,
+        "valid_fraction": 0.9695996978851964,
+        "transform": [
+          [
+            0.28068138834125816,
+            7.443347984443401e-06,
+            -23.967440970613232
+          ],
+          [
+            -1.3170265448597667e-05,
+            0.2802649530815975,
+            -27.242526510345535
+          ],
+          [
+            9.910959109854981e-08,
+            3.016782689932744e-08,
+            0.9999999999999999
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19960820J-18-yokohama",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5083848325322347,
+            0.23266956588082705,
+            0.15716792553597314
+          ],
+          "dmax": 1.788666602291728,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1338
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1338,
+            2000
+          ],
+          "output_shape": [
+            1338,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 98,
+          "candidate_mask_fraction": 0.0007754110612855007,
+          "mask_fraction": 0.0007754110612855007,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 15.225828173062201,
+          "ssim": 0.714557847099148,
+          "delta_e": 15.588195736057717,
+          "chroma_error": 7.451689202424909
+        },
+        "film_base": {
+          "psnr": 15.225828173062201,
+          "ssim": 0.714557847099148,
+          "delta_e": 15.588195736057717,
+          "chroma_error": 7.451689202424909
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 2165,
+        "status": "aligned",
+        "inliers": 2080,
+        "inlier_ratio": 0.9607390300230947,
+        "median_reprojection_error": 0.24395635724067688,
+        "reference_feature_coverage": 0.943045490495524,
+        "valid_fraction": 0.9695996978851964,
+        "transform": [
+          [
+            0.2800991715961595,
+            5.628205266980588e-06,
+            -26.368479366700967
+          ],
+          [
+            2.178238834320994e-06,
+            0.2799043638918745,
+            -19.262125608919696
+          ],
+          [
+            -2.0538922278789024e-08,
+            3.460583636068617e-08,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19970617A-01-st-etienne",
+      "group": "original",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.3548180361638819,
+            0.15280386053254238,
+            0.13200579842832075
+          ],
+          "dmax": 1.373242798119541,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1352
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1352,
+            2000
+          ],
+          "output_shape": [
+            1352,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 19,
+          "candidate_mask_fraction": 0.00013720414201183432,
+          "mask_fraction": 0.00013720414201183432,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 21.437718661913287,
+          "ssim": 0.8365691209474863,
+          "delta_e": 11.355895383925786,
+          "chroma_error": 11.116729468841601
+        },
+        "film_base": {
+          "psnr": 21.437718661913287,
+          "ssim": 0.8365691209474863,
+          "delta_e": 11.355895383925786,
+          "chroma_error": 11.116729468841601
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 2694,
+        "status": "aligned",
+        "inliers": 2642,
+        "inlier_ratio": 0.9806978470675576,
+        "median_reprojection_error": 0.175532728433609,
+        "reference_feature_coverage": 0.8509986284596857,
+        "valid_fraction": 0.9697072072072072,
+        "transform": [
+          [
+            0.2732702443949918,
+            1.6009070573322545e-05,
+            -31.31908000152292
+          ],
+          [
+            -2.4569839485991565e-06,
+            0.27334880520438826,
+            -9.518129698554532
+          ],
+          [
+            -1.6974684781185764e-08,
+            -2.1293635989344264e-08,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19970619A-20-white-chapel",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.3892424048218534,
+            0.1564965285725185,
+            0.1282520790417334
+          ],
+          "dmax": 0.6644294536262684,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1351
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1351,
+            2000
+          ],
+          "output_shape": [
+            1351,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 45,
+          "candidate_mask_fraction": 0.00041117690599555887,
+          "mask_fraction": 0.00041117690599555887,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 19.786406546272236,
+          "ssim": 0.7722473038509328,
+          "delta_e": 12.347627384462509,
+          "chroma_error": 12.59791712579763
+        },
+        "film_base": {
+          "psnr": 19.786406546272236,
+          "ssim": 0.7722473038509328,
+          "delta_e": 12.347627384462509,
+          "chroma_error": 12.59791712579763
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 3380,
+        "status": "aligned",
+        "inliers": 3335,
+        "inlier_ratio": 0.9866863905325444,
+        "median_reprojection_error": 0.14439459145069122,
+        "reference_feature_coverage": 0.7266451121327258,
+        "valid_fraction": 0.9696536144578313,
+        "transform": [
+          [
+            0.2708929910066594,
+            7.194858910818302e-05,
+            -29.44512867536734
+          ],
+          [
+            -1.95392938980259e-05,
+            0.27094152247324643,
+            -15.03487045138426
+          ],
+          [
+            -6.828170966205135e-08,
+            1.2203535057996327e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19970619B-08-notre-dame",
+      "group": "old_validation",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.552803845273518,
+            0.2580453192950332,
+            0.18777752346074617
+          ],
+          "dmax": 1.250906980432684,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1344
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1344,
+            2000
+          ],
+          "output_shape": [
+            1344,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 23,
+          "candidate_mask_fraction": 0.0001246279761904762,
+          "mask_fraction": 0.0001246279761904762,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 20.147475706487885,
+          "ssim": 0.6206274289264269,
+          "delta_e": 14.077294290263817,
+          "chroma_error": 10.929755810353532
+        },
+        "film_base": {
+          "psnr": 20.147475706487885,
+          "ssim": 0.6206274289264269,
+          "delta_e": 14.077294290263817,
+          "chroma_error": 10.929755810353532
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1801,
+        "status": "aligned",
+        "inliers": 1675,
+        "inlier_ratio": 0.9300388672959466,
+        "median_reprojection_error": 0.31641072034835815,
+        "reference_feature_coverage": 0.921492086490052,
+        "valid_fraction": 0.9696536144578313,
+        "transform": [
+          [
+            8.155262993909711e-06,
+            0.2717533444354338,
+            -10.125542408010787
+          ],
+          [
+            -0.2716860862409906,
+            -3.613522926302551e-05,
+            514.4038577476553
+          ],
+          [
+            3.244496278394918e-08,
+            -5.258758936308172e-08,
+            0.9999999999999999
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19970619B-20-notre-dame",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.46155490959029777,
+            0.19353017471580072,
+            0.16401922636758984
+          ],
+          "dmax": 1.0061890395952973,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1348
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1348,
+            2000
+          ],
+          "output_shape": [
+            1348,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 2,
+          "candidate_mask_fraction": 8.902077151335312e-06,
+          "mask_fraction": 8.902077151335312e-06,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 18.029609714476912,
+          "ssim": 0.7416995005837509,
+          "delta_e": 10.898029372872992,
+          "chroma_error": 8.953717065050554
+        },
+        "film_base": {
+          "psnr": 18.029609714476912,
+          "ssim": 0.7416995005837509,
+          "delta_e": 10.898029372872992,
+          "chroma_error": 8.953717065050554
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1899,
+        "status": "aligned",
+        "inliers": 1854,
+        "inlier_ratio": 0.976303317535545,
+        "median_reprojection_error": 0.17310291528701782,
+        "reference_feature_coverage": 0.7125618002690609,
+        "valid_fraction": 0.9697072072072072,
+        "transform": [
+          [
+            -3.5725531875882964e-05,
+            0.2726576826189085,
+            -12.166832170229378
+          ],
+          [
+            -0.2728204650976517,
+            5.314911221104553e-05,
+            505.55956624441285
+          ],
+          [
+            -2.2407338213027944e-07,
+            8.930011651862173e-08,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19970620B-37-triomphe",
+      "group": "original",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.5002670328831922,
+            0.22903791866941328,
+            0.1723201342793927
+          ],
+          "dmax": 0.9740961936505548,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1343
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1343,
+            2000
+          ],
+          "output_shape": [
+            1343,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 20,
+          "candidate_mask_fraction": 0.00012546537602382726,
+          "mask_fraction": 0.00012546537602382726,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 22.32391624875128,
+          "ssim": 0.8271035688349984,
+          "delta_e": 7.58514485575795,
+          "chroma_error": 7.711752764076001
+        },
+        "film_base": {
+          "psnr": 22.32391624875128,
+          "ssim": 0.8271035688349984,
+          "delta_e": 7.58514485575795,
+          "chroma_error": 7.711752764076001
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 3482,
+        "status": "aligned",
+        "inliers": 3386,
+        "inlier_ratio": 0.9724296381390006,
+        "median_reprojection_error": 0.17013269662857056,
+        "reference_feature_coverage": 0.9527448075057753,
+        "valid_fraction": 0.9685702875399361,
+        "transform": [
+          [
+            0.2731455811290201,
+            5.2043765774944916e-05,
+            -32.963703788100844
+          ],
+          [
+            -7.495821392888825e-06,
+            0.27320642352754226,
+            -37.57892710569231
+          ],
+          [
+            -1.382896985298243e-07,
+            1.9669005901930282e-07,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19970620C-16-st-michel",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.4529335469596399,
+            0.20106813153276876,
+            0.16777294575417714
+          ],
+          "dmax": 1.1019947024802168,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1351
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1351,
+            2000
+          ],
+          "output_shape": [
+            1351,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 11,
+          "candidate_mask_fraction": 5.773501110288675e-05,
+          "mask_fraction": 5.773501110288675e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 22.78157352254038,
+          "ssim": 0.8336270378689811,
+          "delta_e": 7.276686232767669,
+          "chroma_error": 6.0796253562080125
+        },
+        "film_base": {
+          "psnr": 22.78157352254038,
+          "ssim": 0.8336270378689811,
+          "delta_e": 7.276686232767669,
+          "chroma_error": 6.0796253562080125
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 2473,
+        "status": "aligned",
+        "inliers": 2432,
+        "inlier_ratio": 0.983420946219167,
+        "median_reprojection_error": 0.14852222800254822,
+        "reference_feature_coverage": 0.6086210838361223,
+        "valid_fraction": 0.9697072072072072,
+        "transform": [
+          [
+            -1.6599361724729795e-05,
+            0.27096694547061567,
+            -15.003481504460703
+          ],
+          [
+            -0.2709982013755369,
+            7.598150119372612e-05,
+            507.83988652713373
+          ],
+          [
+            -6.644969470499945e-08,
+            1.7257054490086973e-07,
+            0.9999999999999999
+          ]
+        ]
+      }
+    },
+    {
+      "name": "19970620C-23-st-michel",
+      "group": "development_extra",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.37288471808957047,
+            0.16731519035630066,
+            0.1548027771419852
+          ],
+          "dmax": 0.9697465975086903,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1357
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1357,
+            2000
+          ],
+          "output_shape": [
+            1357,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 44,
+          "candidate_mask_fraction": 0.00033603537214443624,
+          "mask_fraction": 0.00033603537214443624,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 20.014111330100906,
+          "ssim": 0.8655042895774412,
+          "delta_e": 11.702781344360973,
+          "chroma_error": 11.314367711236784
+        },
+        "film_base": {
+          "psnr": 20.014111330100906,
+          "ssim": 0.8655042895774412,
+          "delta_e": 11.702781344360973,
+          "chroma_error": 11.314367711236784
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 1954,
+        "status": "aligned",
+        "inliers": 1881,
+        "inlier_ratio": 0.9626407369498464,
+        "median_reprojection_error": 0.21643118560314178,
+        "reference_feature_coverage": 0.7021436287237725,
+        "valid_fraction": 0.9695996978851964,
+        "transform": [
+          [
+            0.0003645173058108148,
+            0.26908137549288913,
+            -15.721408603585898
+          ],
+          [
+            -0.26895892247870024,
+            0.00033927383229852244,
+            500.29686586237335
+          ],
+          [
+            -1.2714475425703294e-07,
+            -3.558115904928669e-08,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "199910-16-hk-maipo",
+      "group": "original",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.21254293125810886,
+            0.06625467307545586,
+            0.04676890211337453
+          ],
+          "dmax": 0.6054741158204195,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1346
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1346,
+            2000
+          ],
+          "output_shape": [
+            1346,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 16,
+          "candidate_mask_fraction": 7.87518573551263e-05,
+          "mask_fraction": 7.87518573551263e-05,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 20.757160283215814,
+          "ssim": 0.8277554378563573,
+          "delta_e": 10.08493476762254,
+          "chroma_error": 10.60878582680681
+        },
+        "film_base": {
+          "psnr": 20.757160283215814,
+          "ssim": 0.8277554378563573,
+          "delta_e": 10.08493476762254,
+          "chroma_error": 10.60878582680681
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 242,
+        "status": "aligned",
+        "inliers": 209,
+        "inlier_ratio": 0.8636363636363636,
+        "median_reprojection_error": 0.3496398627758026,
+        "reference_feature_coverage": 0.7030797530095464,
+        "valid_fraction": 0.9695454545454546,
+        "transform": [
+          [
+            0.270682401556398,
+            7.641728893304245e-05,
+            -34.168223764048676
+          ],
+          [
+            5.6104527398688906e-05,
+            0.2709516907703833,
+            -23.56434000381326
+          ],
+          [
+            3.033962564629166e-07,
+            1.756355742008275e-06,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "199910-18-hk-maipo",
+      "group": "new_raws",
+      "metadata": {
+        "inversion": {
+          "dmin": [
+            0.17010757610437172,
+            0.05189593347066453,
+            0.03807125963225757
+          ],
+          "dmax": 0.6889973923221602,
+          "offset": 0.0
+        },
+        "film_base_source": "input_percentiles",
+        "base_roi": null,
+        "range_roi": null,
+        "encoding": "linear",
+        "saturation": 0.8,
+        "balance_strength": 0.5,
+        "tone": "film",
+        "preparation": {
+          "status": "unchanged",
+          "crop": [
+            0,
+            0,
+            2000,
+            1348
+          ],
+          "rotation_clockwise": 0,
+          "original_shape": [
+            1348,
+            2000
+          ],
+          "output_shape": [
+            1348,
+            2000
+          ]
+        },
+        "restoration": {
+          "status": "detected",
+          "candidate_components": 58,
+          "candidate_mask_fraction": 0.0003761127596439169,
+          "mask_fraction": 0.0003761127596439169,
+          "feature_radius": 7,
+          "sensitivity": 1.0,
+          "inpaint_radius": 3.0
+        }
+      },
+      "metrics": {
+        "fixed": {
+          "psnr": 20.765734187449596,
+          "ssim": 0.7338360116051676,
+          "delta_e": 11.377457852751354,
+          "chroma_error": 10.822416379965757
+        },
+        "film_base": {
+          "psnr": 20.765734187449596,
+          "ssim": 0.7338360116051676,
+          "delta_e": 11.377457852751354,
+          "chroma_error": 10.822416379965757
+        }
+      },
+      "pixel_identical": true,
+      "alignment": {
+        "matches": 3094,
+        "status": "aligned",
+        "inliers": 3075,
+        "inlier_ratio": 0.9938590820943762,
+        "median_reprojection_error": 0.21491380035877228,
+        "reference_feature_coverage": 0.6647296234524614,
+        "valid_fraction": 0.9693807339449542,
+        "transform": [
+          [
+            -1.358219702437632e-05,
+            0.2704448392928068,
+            -22.219779709915333
+          ],
+          [
+            -0.2705771650487946,
+            2.8151084201432592e-05,
+            511.48298283200234
+          ],
+          [
+            1.1047187264249226e-08,
+            2.821031373982793e-07,
+            1.0
+          ]
+        ]
+      }
+    }
+  ],
+  "tests_passed": 49,
+  "preview_compatibility": {
+    "images": 491,
+    "pixel_identical": 491,
+    "mismatches": []
+  }
+}
