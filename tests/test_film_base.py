@@ -115,7 +115,7 @@ class FilmBaseTests(unittest.TestCase):
     def test_editor_caches_film_base_before_trim(self):
         from ui.editor import Editor
         scan, expected = framed_scan(outer=True)
-        editor = SimpleNamespace(root=None, encoding=SimpleNamespace(get=lambda: "linear"),
+        editor = SimpleNamespace(root=None, busy=False, encoding=SimpleNamespace(get=lambda: "linear"),
                                  name=SimpleNamespace(config=lambda **kwargs: None),
                                  process=lambda pixels: (pixels, None),
                                  work=lambda label, task, done: done(task()))
