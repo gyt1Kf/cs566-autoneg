@@ -20,6 +20,12 @@
   </header>
 
   <main>
+    <h2 id="project-video">Project video</h2>
+    <figure>
+      <iframe class="project-video" src="https://drive.google.com/file/d/1NJxZFlgcpmPzrAgjyWg35wz5h-Ex227u/preview" title="AutoNeg project video" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <figcaption><a href="https://drive.google.com/file/d/1NJxZFlgcpmPzrAgjyWg35wz5h-Ex227u/view?usp=sharing" target="_blank" rel="noopener">Watch the video on Google Drive</a></figcaption>
+    </figure>
+
     <h2>Project Summary</h2><p>AutoNeg converts scanned color negatives by estimating the film base, inverting the scan, and adjusting color and tone, with optional dust and scratch removal. Both a command-line tool and desktop editor run the pipeline, and users can select a bare-film sample or neutral patch when the defaults need adjustment.</p><p>We evaluated full conversion on 62 RAW scans from BlueNeg, including a matched comparison with default and calibrated negadoctor on 22 scans. We also tested dust and scratch removal in 12 trials with added damage, where mean PSNR rose from 32.73 to 49.30 dB after repair.</p>
     <p>On the same 22 RAW scans, AutoNeg outperformed default negadoctor on all three mean scores and achieved slightly lower average color error than calibrated negadoctor. Calibrated negadoctor scored higher on PSNR and SSIM, so neither method led on every measure. AutoNeg reached these results with the same default settings across scans, giving users a useful starting point without tuning each photo by hand.</p>
 
@@ -61,12 +67,6 @@
     <p><code>restoration.py</code> combines morphological filters with local contrast to find light and dark marks, then checks their shapes for small spots or thin scratches. OpenCV’s Telea inpainting fills the marked pixels while leaving the rest of the image unchanged. As a safeguard, the code skips repair when the mask covers more than 2% of the image.</p>
     <h3>2.5 User interface</h3>
     <p>The editor supports scan encoding, crop, rotation, inversion, color correction, optional repair, and PNG export. Users can select bare film before inversion or a neutral patch afterward. The command line also accepts balance strength, saturation, and damage masks; a separate helper decodes RAW DNG files.</p>
-
-    <h3 id="project-video">2.6 Project video</h3>
-    <figure>
-      <iframe class="project-video" src="https://drive.google.com/file/d/1NJxZFlgcpmPzrAgjyWg35wz5h-Ex227u/preview" title="AutoNeg project video" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
-      <figcaption><a href="https://drive.google.com/file/d/1NJxZFlgcpmPzrAgjyWg35wz5h-Ex227u/view?usp=sharing" target="_blank" rel="noopener">Watch the video on Google Drive</a></figcaption>
-    </figure>
 
     <h2 id="final-results">3. Results</h2>
     <h3 id="raw-results">3.1 Conversion quality</h3>
