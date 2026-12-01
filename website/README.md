@@ -1,5 +1,5 @@
 # AutoNeg project webpage
 
-Open `website/index.html` from the repository root. The website is a single HTML report with selected comparisons, a summary table, project documents, and source/app downloads. There is no build step.
+Open `website/index.html` from the repository root. The single-page report contains the method, detailed results, image comparisons, limitations, and project downloads. There is no build step or separate results-page generator.
 
 Supporting measurements are in `downloads/evaluation-data.zip`. RAW scan files are not included.

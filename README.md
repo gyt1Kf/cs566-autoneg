@@ -44,7 +44,7 @@ Individual steps:
 - `restoration.py` - dust/scratch detection and inpainting
 - `evaluate_restoration.py` - synthetic-damage evaluation
 - `evaluate.py` - shared image alignment and scoring functions
-- `evaluate_color.py` - compares previous/revised color settings and exports a searchable gallery, PNGs, CSV scores, and a reproducibility manifest; see `results/README.md`
+- `evaluate_color.py` - compares previous/revised color settings and exports comparison images, corrected PNGs, CSV scores, and a reproducibility manifest; see `results/README.md`
 
 Run tests from the repository root with `python -m unittest discover -s tests -v`.
 

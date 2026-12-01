@@ -17,13 +17,32 @@ from color_correction import (
     correct_color_exposure,
     save_rgb,
 )
-from color_report import save_comparison, write_report
 from evaluate import align, alignment_mask, find_homography, read_rgb, scores
 from negative_inversion import load_image
 
 ROOT = Path(__file__).resolve().parents[1]
 METRICS = ('psnr', 'ssim', 'delta_e', 'chroma_error')
 
+
+def comparison(images, labels, width=440, height=330):
+    panels = []
+    for image, label in zip(images, labels):
+        h, w = image.shape[:2]
+        scale = min(width / w, (height - 40) / h)
+        small = cv2.resize(image, (round(w * scale), round(h * scale)), interpolation=cv2.INTER_AREA)
+        panel = np.full((height, width, 3), 245, np.uint8)
+        sh, sw = small.shape[:2]
+        panel[35:35 + sh, (width - sw) // 2:(width - sw) // 2 + sw] = small
+        cv2.putText(panel, label, (10, 23), cv2.FONT_HERSHEY_SIMPLEX, .55, (25, 25, 25), 1, cv2.LINE_AA)
+        panels.append(panel)
+    return np.hstack(panels)
+
+
+def save_comparison(path, images, labels):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not cv2.imwrite(str(path), comparison(images, labels)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 92]):
+        raise OSError(f"Cannot save {path}")
 
 def name_of(path):
     return path.name.split('.')[0]
@@ -166,7 +185,7 @@ def main():
                 'source_hashes': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob('*.py')},
                 'images': records}
     (args.output / 'manifest.json').write_text(json.dumps(manifest, indent=2, allow_nan=False) + '\n')
-    write_report(args.output, summary, records)
+    (args.output / 'summary.json').write_text(json.dumps(summary, indent=2, allow_nan=False) + '\n')
     print(json.dumps(summary, indent=2))
     if summary['errors']:
         raise SystemExit(1)

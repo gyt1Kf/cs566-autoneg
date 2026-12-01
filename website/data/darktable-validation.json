@@ -1,0 +1,112 @@
+{
+  "linear_rec709_roundtrip_identical": true,
+  "successful_darktable_exports": 8,
+  "files": [
+    {
+      "file": "exports/19930125-05-hk_default.png",
+      "dimensions": [
+        800,
+        537
+      ],
+      "sha256": "2c1d8aa60222ffaac181ff83668f2e7662b9b5f174fe795cdd731a42ca118011"
+    },
+    {
+      "file": "exports/19930125-05-hk_calibrated_roi.png",
+      "dimensions": [
+        800,
+        537
+      ],
+      "sha256": "dd18480f28940c14b76fa87d49b0ab94cb84aa750de2915faa57576bcfc7d742"
+    },
+    {
+      "file": "autoneg/19930125-05-hk.png",
+      "dimensions": [
+        800,
+        537
+      ],
+      "sha256": "770b6d0a4db4b9d72eaef6b6cca2dda2480a9e2b0198912d8e6d77d7b05f1eda"
+    },
+    {
+      "file": "exports/19941217A-13-tokyo_default.png",
+      "dimensions": [
+        800,
+        537
+      ],
+      "sha256": "4b25284493b0ca9cd50f7ebe29b31ae053744e02964059eca1220173d219f48d"
+    },
+    {
+      "file": "exports/19941217A-13-tokyo_calibrated_roi.png",
+      "dimensions": [
+        800,
+        537
+      ],
+      "sha256": "842242c9ee78bb2098dc5a107ddb79e23ebc969f7a8e94e8dfdda7ec0b91f054"
+    },
+    {
+      "file": "autoneg/19941217A-13-tokyo.png",
+      "dimensions": [
+        800,
+        537
+      ],
+      "sha256": "77f572ae98848a4aef3b82e2d81d24a02d251c6d93405a25d534e31fac2219a4"
+    },
+    {
+      "file": "exports/19941220D-18-kamakura_default.png",
+      "dimensions": [
+        2000,
+        1329
+      ],
+      "sha256": "ce7bf2d37bbd79bac887cb2fc8fb670b7f8d876324c282c4c4721def3cac9da6"
+    },
+    {
+      "file": "exports/19941220D-18-kamakura_calibrated_roi.png",
+      "dimensions": [
+        2000,
+        1329
+      ],
+      "sha256": "be1b4ff9ff7536e26867471fc445fd52f5add0227c320a1f3bd662822f0975ec"
+    },
+    {
+      "file": "autoneg/19941220D-18-kamakura.png",
+      "dimensions": [
+        2000,
+        1329
+      ],
+      "sha256": "1366f818b6df64c0a44cb4fc52c4001ff431fa91845ccf22bce9d21aedbf050d"
+    },
+    {
+      "file": "exports/19960815F-37-golden-gate_default.png",
+      "dimensions": [
+        800,
+        537
+      ],
+      "sha256": "0c826bb985d30069371b6ecd1534fd5ded2d60877ea6071f0d8836fd76bf8fb5"
+    },
+    {
+      "file": "exports/19960815F-37-golden-gate_calibrated_roi.png",
+      "dimensions": [
+        800,
+        537
+      ],
+      "sha256": "2e6e819a9ec2a2f0bebcbb9d0943f2014a7d35067c2cee458686e72ab0368465"
+    },
+    {
+      "file": "autoneg/19960815F-37-golden-gate.png",
+      "dimensions": [
+        800,
+        537
+      ],
+      "sha256": "cfd149b2a054a429624948c5d9a5e1b1c137416b6c0b1f24fc700d5773abce99"
+    }
+  ],
+  "replay_pixel_identical": [
+    "19941217A-13-tokyo_calibrated_roi.png",
+    "19941220D-18-kamakura_default.png",
+    "19930125-05-hk_default.png",
+    "19941220D-18-kamakura_calibrated_roi.png",
+    "19941217A-13-tokyo_default.png",
+    "19930125-05-hk_calibrated_roi.png",
+    "19960815F-37-golden-gate_default.png",
+    "19960815F-37-golden-gate_calibrated_roi.png"
+  ]
+}
