@@ -52,3 +52,5 @@ footer { margin-top: 36px; border-top: 1px solid #bbb; padding-top: 12px; font-s
 .source-note { font-size: 14px; font-style: italic; }
 .results-index td:first-child { overflow-wrap: anywhere; }
 h2[id] { overflow-wrap: anywhere; }
+
+.project-video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
