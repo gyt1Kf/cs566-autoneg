@@ -79,7 +79,6 @@
     </div>
     <p>AutoNeg scores better than default negadoctor on all three averages. Against calibrated negadoctor, its mean color error is slightly lower, while calibrated negadoctor has higher PSNR and SSIM. AutoNeg has lower color error on 10 of the 22 scans, and calibrated negadoctor on the other 12. The small difference in mean color error does not establish an overall winner, but AutoNeg gives comparable results without requiring users to set film parameters for each scan.</p>
     <p>We used darktable 5.6.2 with negadoctor enabled. The default comparison uses the module’s standard parameters; the calibrated comparison uses our implementation of its picker formulas to estimate parameters from each scan. Calibration does not consult the print reference and does not include expert manual editing. Both comparisons use linear Rec.709 input, a linear Rec.2020 working space, and 16-bit sRGB output, with automatic tone mapping disabled.</p>
-    <p>Across all 62 RAW scans, final AutoNeg has mean ΔE00 of 12.325, PSNR of 18.975 dB, and SSIM of 0.7274. Those averages describe the larger AutoNeg test and should not be compared directly with the 22-scan negadoctor scores. The <a href="data/negadoctor-22-metrics.csv">per-image comparison scores</a>, <a href="data/negadoctor-22-summary.json">summary</a>, and <a href="data/negadoctor-22-manifest.json">test settings</a> are available alongside the <a href="downloads/evaluation-data.zip">full evaluation data</a>.</p>
 
     <h3>3.2 Example conversions</h3>
     <p>The examples show final AutoNeg, calibrated negadoctor, and the approximate print reference, in that order. They include cases where each method has lower color error; click an image to view it at full size.</p>
@@ -94,6 +93,24 @@
     <figure>
       <a href="assets/final-results-darktable-19970619B-08-notre-dame.jpg"><img src="assets/final-results-darktable-19970619B-08-notre-dame.jpg" loading="lazy" alt="Notre Dame: final AutoNeg, calibrated negadoctor, and approximate print reference"></a>
       <figcaption>Notre Dame. Calibrated negadoctor is closer to the reference, with color error of 9.410 compared with AutoNeg’s 13.049. Automatic conversion still leaves room for manual correction on some scans.</figcaption>
+    </figure>
+
+    <figure>
+      <a href="assets/final-comparison-golden-gate.jpg"><img src="assets/final-comparison-golden-gate.jpg" loading="lazy" alt="Golden Gate: final AutoNeg, calibrated negadoctor, and approximate print reference"></a>
+      <figcaption>Golden Gate. Both conversions retain a color cast in the bright sky and bridge. AutoNeg has lower color error at 15.528, compared with 18.023 for calibrated negadoctor.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/final-comparison-grand-canyon.jpg"><img src="assets/final-comparison-grand-canyon.jpg" loading="lazy" alt="Road near Grand Canyon: final AutoNeg, calibrated negadoctor, and approximate print reference"></a>
+      <figcaption>Road near Grand Canyon. Calibrated negadoctor has lower color error at 15.981, compared with AutoNeg’s 18.458. The print reference has a strong green cast, which also affects how these scores should be interpreted.</figcaption>
+    </figure>
+
+    <figure>
+      <a href="assets/final-comparison-yokohama.jpg"><img src="assets/final-comparison-yokohama.jpg" loading="lazy" alt="Yokohama: final AutoNeg, calibrated negadoctor, and approximate print reference"></a>
+      <figcaption>Yokohama. Both outputs are darker than the print reference. AutoNeg has lower color error at 17.047, compared with 21.324 for calibrated negadoctor.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/final-comparison-tokyo.jpg"><img src="assets/final-comparison-tokyo.jpg" loading="lazy" alt="Tokyo park: final AutoNeg, calibrated negadoctor, and approximate print reference"></a>
+      <figcaption>Tokyo park. The methods differ in the color of the grass and sky, while the print has a green cast. Calibrated negadoctor has lower color error at 15.465, compared with AutoNeg’s 17.786.</figcaption>
     </figure>
 
     <h3>3.3 Dust and scratch removal</h3>
@@ -117,9 +134,10 @@
         <tr><th scope="row">Mask recall</th><td>76.8%</td></tr>
       </tbody>
     </table>
-    <p>Mask dilation covers the edges of detected marks but also includes clean pixels, lowering precision. Faint or colored scratches may escape detection, while small image details can be mistaken for damage. These tests only assess added marks; real damage needs scans paired with expert repairs. See the <a href="data/restoration.json">trial data</a>.</p>
+    <p>Mask dilation covers the edges of detected marks but also includes clean pixels, lowering precision. Faint or colored scratches may escape detection, while small image details can be mistaken for damage. These tests only assess added marks; real damage needs scans paired with expert repairs.</p>
 
-    <h3>Restoration results by image</h3><div class="table-scroll"><table><thead><tr><th scope="col">Image (3 trials)</th><th scope="col">Damaged PSNR</th><th scope="col">Automatic PSNR</th><th scope="col">Known-mask PSNR</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead><tbody><tr><td>19930125-05-hk</td><td>32.40</td><td>49.84</td><td>57.76</td><td>43.7%</td><td>87.8%</td></tr><tr><td>19941217A-13-tokyo</td><td>32.73</td><td>53.81</td><td>62.85</td><td>43.2%</td><td>73.2%</td></tr><tr><td>19941220D-18-kamakura</td><td>32.80</td><td>43.75</td><td>57.79</td><td>41.5%</td><td>52.8%</td></tr><tr><td>19960815F-37-golden-gate</td><td>33.00</td><td>49.80</td><td>58.93</td><td>43.7%</td><td>93.3%</td></tr></tbody></table></div><p>We also ran repair with the exact mask of the added damage, allowing us to separate inpainting performance from detection errors. For each image, the table reports the mean score across seeds 566, 567, and 568.</p><figure><a href="assets/restoration-19930125-05-hk.jpg"><img src="assets/restoration-19930125-05-hk.jpg" loading="lazy" alt="Synthetic restoration comparison for 19930125-05-hk"></a><figcaption>19930125-05-hk, seed 566. PSNR 31.65 to 46.78 dB; mask recall 92.2%.</figcaption></figure><figure><a href="assets/restoration-19941217A-13-tokyo.jpg"><img src="assets/restoration-19941217A-13-tokyo.jpg" loading="lazy" alt="Synthetic restoration comparison for 19941217A-13-tokyo"></a><figcaption>19941217A-13-tokyo, seed 566. PSNR 33.27 to 49.42 dB; mask recall 73.1%.</figcaption></figure><figure><a href="assets/restoration-19941220D-18-kamakura.jpg"><img src="assets/restoration-19941220D-18-kamakura.jpg" loading="lazy" alt="Synthetic restoration comparison for 19941220D-18-kamakura"></a><figcaption>19941220D-18-kamakura, seed 566. PSNR 33.61 to 38.16 dB; mask recall 27.0%.</figcaption></figure><figure><a href="assets/restoration-19960815F-37-golden-gate.jpg"><img src="assets/restoration-19960815F-37-golden-gate.jpg" loading="lazy" alt="Synthetic restoration comparison for 19960815F-37-golden-gate"></a><figcaption>19960815F-37-golden-gate, seed 566. PSNR 32.37 to 51.67 dB; mask recall 95.9%.</figcaption></figure><p>Before adding damage, repair changed a mean of 0.00181% of pixels; without clean originals, we cannot tell whether those edits addressed existing defects. Whole-image PSNR includes unchanged pixels, so we also report error within damaged regions and mask recall. See the <a href="downloads/evaluation-data.zip">12 trial results</a> and <a href="data/restoration.json">full measurements</a>.</p>
+    <p>Repair quality varies with the image: mean mask recall ranged from 52.8% for Kamakura to 93.3% for Golden Gate. Whole-image PSNR includes unchanged pixels, so the increase in PSNR should be read alongside the detection scores.</p>
+
     <h2>4. Discussion and Limitations</h2>
     <p>The results support AutoNeg as a starting point for users who want to convert negatives with few adjustments. Its default output compares well with calibrated negadoctor on this sample, although neither method is closer to the print reference in every case. A neutral-patch selection and manual controls remain useful when the automatic result has a cast or unsuitable exposure.</p>
     <p>We used BlueNeg to build and tune the method, so these scores do not measure performance on an independent dataset. We also tested color correction on 491 positive previews, but those inputs do not test inversion. The RAW comparison above evaluates conversion from decoded negatives; because both tools receive the same 16-bit PNG, it does not compare their DNG importers.</p>
@@ -132,7 +150,6 @@
       <li><a href="downloads/midterm-report.docx">Mid-term report</a></li>
       <li><a href="downloads/autoneg-source.zip">Source code (ZIP)</a></li>
       <li><a href="downloads/autoneg-runnable.zip">Download AutoNeg (ZIP)</a></li>
-      <li><a href="downloads/evaluation-data.zip">Test data and settings (ZIP)</a></li>
     </ul>
     <p>To run AutoNeg, install Python 3.10 or newer with Tk. Download and unzip the app, then open a terminal in the extracted <code>autoneg</code> folder and run:</p>
     <pre><code>python -m pip install -r requirements.txt
