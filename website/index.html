@@ -138,6 +138,16 @@
 
     <p>Repair quality varies with the image: mean mask recall ranged from 52.8% for Kamakura to 93.3% for Golden Gate. Whole-image PSNR includes unchanged pixels, so the increase in PSNR should be read alongside the detection scores.</p>
 
+    <p>These two trials show how detection affects the repair. From left to right: the source before added damage, the damaged image, automatic repair, and the detected mask. White pixels in the mask mark the areas selected for repair.</p>
+    <figure>
+      <a href="assets/restoration-19960815F-37-golden-gate.jpg"><img src="assets/restoration-19960815F-37-golden-gate.jpg" loading="lazy" alt="Golden Gate: source, synthetic damage, automatic repair, and detected damage mask"></a>
+      <figcaption>Golden Gate. Most added spots and scratches disappear from the water, while the shoreline and rocks remain intact. PSNR rises from 32.37 to 51.67 dB; the mask detects 95.9% of the added damage pixels in this trial.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/restoration-19941220D-18-kamakura.jpg"><img src="assets/restoration-19941220D-18-kamakura.jpg" loading="lazy" alt="Kamakura: source, synthetic damage, automatic repair, and detected damage mask"></a>
+      <figcaption>Kamakura. The repair removes some spots, but parts of the long scratches remain across the statue and sky. PSNR rises from 33.61 to 38.16 dB; the mask detects 27.0% of the added damage pixels in this trial.</figcaption>
+    </figure>
+
     <h2>4. Discussion and Limitations</h2>
     <p>The results support AutoNeg as a starting point for users who want to convert negatives with few adjustments. Its default output compares well with calibrated negadoctor on this sample, although neither method is closer to the print reference in every case. A neutral-patch selection and manual controls remain useful when the automatic result has a cast or unsuitable exposure.</p>
     <p>We used BlueNeg to build and tune the method, so these scores do not measure performance on an independent dataset. We also tested color correction on 491 positive previews, but those inputs do not test inversion. The RAW comparison above evaluates conversion from decoded negatives; because both tools receive the same 16-bit PNG, it does not compare their DNG importers.</p>
