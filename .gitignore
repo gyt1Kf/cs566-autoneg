@@ -23,7 +23,6 @@ data/*
 !data/samples/
 
 results/*
-!results/README.md
 *.[dD][nN][gG]
 *.[rR][aA][wW]
 *.[nN][eE][fF]
